@@ -14,12 +14,12 @@
 <div class="book-label"><span class="book-number">01</span><div><small>ORIENTZYKLUS</small><strong>Durch die Wüste</strong></div><span class="tag">MVP</span></div>
 <section class="intro"><p>Auf den Spuren von Kara Ben Nemsi – Orte, Wege und Schauplätze der Erzählung.</p></section>
 <div class="section-heading"><span>REISEVERLAUF</span><span id="stopCount">—</span></div>
-<div class="chapter-control"><label for="chapter">Kapitelabschnitt</label><select id="chapter"><option value="all">Gesamte Reise</option></select><div class="range-row"><input id="progress" type="range" min="0" max="100" value="100"><span id="progressLabel">100%</span></div></div>
-<div class="legend"><span><i class="dot confirmed"></i>Im Text belegt</span><span><i class="dot uncertain"></i>Zu prüfen</span></div>
+<div class="chapter-control"><label for="chapter">Ansicht</label><select id="chapter"><option value="all">Alle Ortsanker · unzugeordnet</option><option value="review">Quellenprüfung offen</option></select><div class="range-row"><input id="progress" type="range" min="0" max="100" value="100"><span id="progressLabel">100%</span></div></div>
+<div class="legend"><span><i class="dot uncertain"></i>Geografischer Ortsanker</span><span>Keine Kapitelzuordnung</span></div>
 <div id="places" class="places" aria-live="polite"></div>
 <footer><div class="status-line"><span class="status-dot"></span>Arbeitsstand · Quellenprüfung offen</div><p>Geografische Zuordnungen und Route werden schrittweise mit dem Text abgeglichen. Vorläufige Marker sind ausdrücklich gekennzeichnet.</p><a href="https://www.karl-may-gesellschaft.de/kmg/primlit/reise/orient/wueste/index.htm" target="_blank" rel="noopener">Text bei der Karl-May-Gesellschaft ↗</a></footer>
 </aside>
-<main class="map-wrap"><div class="map-top"><div><div class="eyebrow">KARTE / 01</div><strong>Orient · historischer Reisebogen</strong></div><div class="map-actions"><button id="fit" title="Alle Orte anzeigen">↗ <span>Route zeigen</span></button><button id="toggleLabels" aria-pressed="true">Ortsnamen</button></div><div id="map"></div><div class="map-note"><span class="note-symbol">i</span><span>Skizze zur Orientierung. Die dargestellten Stationen sind ein vorläufiges Gerüst, keine quellengeprüfte Kapitelroute.</span></div><div class="map-credit">Kartendaten © OpenStreetMap-Mitwirkende</div></main>
+<main class="map-wrap"><div class="map-top"><div><div class="eyebrow">KARTE / 01</div><strong>Orient · geografische Orientierung</strong></div><div class="map-actions"><button id="fit" title="Alle Orte anzeigen">↗ <span>Route zeigen</span></button><button id="toggleLabels" aria-pressed="true">Ortsnamen</button></div><div id="map"></div><div class="map-note"><span class="note-symbol">i</span><span>Vorläufige geografische Anker – nicht als belegte Figurenroute oder Kapitelabfolge zu verstehen.</span></div><div class="map-credit">Kartendaten © OpenStreetMap-Mitwirkende</div></main>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="app.js"></script>
