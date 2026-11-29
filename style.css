@@ -23,3 +23,17 @@
 .atlas-svg .map-label{fill:#34443b;font:600 18px 'DM Sans',sans-serif;paint-order:stroke;stroke:#f5f2eb;stroke-width:5px;stroke-linejoin:round;pointer-events:none}
 .atlas-svg .map-disclaimer{fill:#81877d;font:12px 'DM Mono',monospace;letter-spacing:1px}
 .map-credit{z-index:401;background:rgba(251,250,246,.85);padding:3px 6px}
+
+/* Hard layout rules for the embedded, self-contained map */
+.map-wrap{position:relative!important;isolation:isolate}
+#map{display:block!important;position:absolute!important;left:0!important;right:0!important;top:75px!important;bottom:0!important;overflow:hidden!important;background:#e7e8df!important;z-index:1!important}
+#map .atlas-svg{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;min-height:100%!important;max-width:none!important;overflow:visible!important;background:#e7e8df!important}
+#map .atlas-svg .sea{fill:#e7e8df!important}
+#map .atlas-svg .land{fill:#f3f0e8!important;stroke:#9fa397!important;stroke-width:2.5!important}
+#map .atlas-svg .land-1{fill:#eee9dd!important}
+#map .atlas-svg .land-2{fill:#e9e2d2!important}
+#map .atlas-svg .gridline{stroke:#c5cabe!important;stroke-width:1.5!important;stroke-dasharray:4 7!important}
+#map .atlas-svg .route-line{stroke:#b88945!important;stroke-width:5!important;stroke-dasharray:8 11!important;fill:none!important}
+#map .atlas-svg .marker-halo{fill:#f9f6ee!important;stroke:#c18b42!important;stroke-width:3!important}
+#map .atlas-svg .marker-dot{fill:#c18b42!important;stroke:#f9f6ee!important;stroke-width:2!important}
+@media(max-width:760px){#map{top:65px!important;bottom:0!important}}
