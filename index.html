@@ -4,8 +4,6 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Karl May — Reiseatlas</title>
 <meta name="description" content="Ein interaktiver Atlas zu den Reisewegen in Karl Mays Werken.">
-<link rel="preconnect" href="https://cdn.jsdelivr.net"><link rel="preconnect" href="https://a.tile.openstreetmap.org">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="style.css"></head>
 <body>
 <div class="shell">
@@ -19,8 +17,7 @@
 <div id="places" class="places" aria-live="polite"></div>
 <footer><div class="status-line"><span class="status-dot"></span>Arbeitsstand · Quellenprüfung offen</div><p>Geografische Zuordnungen und Route werden schrittweise mit dem Text abgeglichen. Vorläufige Marker sind ausdrücklich gekennzeichnet.</p><a href="https://www.karl-may-gesellschaft.de/kmg/primlit/reise/orient/wueste/index.htm" target="_blank" rel="noopener">Text bei der Karl-May-Gesellschaft ↗</a></footer>
 </aside>
-<main class="map-wrap"><div class="map-top"><div><div class="eyebrow">KARTE / 01</div><strong>Orient · geografische Orientierung</strong></div><div class="map-actions"><button id="fit" title="Alle Orte anzeigen">↗ <span>Route zeigen</span></button><button id="toggleLabels" aria-pressed="true">Ortsnamen</button></div><div id="map"></div><div class="map-note"><span class="note-symbol">i</span><span>Vorläufige geografische Anker – nicht als belegte Figurenroute oder Kapitelabfolge zu verstehen.</span></div><div class="map-credit">Kartendaten © OpenStreetMap-Mitwirkende</div></main>
+<main class="map-wrap"><div class="map-top"><div><div class="eyebrow">KARTE / 01</div><strong>Orient · geografische Orientierung</strong></div><div class="map-actions"><button id="fit" title="Alle Orte anzeigen">↗ <span>Route zeigen</span></button><button id="toggleLabels" aria-pressed="true">Ortsnamen</button></div><div id="map"></div><div class="map-note"><span class="note-symbol">i</span><span>Vorläufige geografische Anker – nicht als belegte Figurenroute oder Kapitelabfolge zu verstehen.</span></div><div class="map-credit">Schematische Eigenzeichnung · geografische Orientierung</div></main>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" onerror="this.onerror=null;this.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'"></script>
 <script src="app.js"></script>
 </body></html>
