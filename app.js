@@ -177,7 +177,7 @@ function drawRoute(){
    4:['4-istanbul','4-edirne','4-plovdiv','4-sofia','route-station-4-16'],
    5:['route-station-5-0','5-shkoder','5-tirana','5-durres','5-montenegro']
   };
-  const sequence=(routeStopIds[bookId]||[]).map(id=>places.find(p=>p.id===id)).filter(Boolean);
+  const sequence=(routeStopIds[bookId]||[]).map(item=>typeof item==='string'?places.find(p=>p.id===item):item).filter(p=>p&&Number.isFinite(p.lat)&&Number.isFinite(p.lng));
   const total=sequence.length,shown=Math.max(1,Math.ceil(total*progress/100));
   const coords=sequence.slice(0,shown).filter(p=>Number.isFinite(p.lat)&&Number.isFinite(p.lng)).map(p=>[p.lat,p.lng]);
   if(coords.length>1)routeLayers.push(L.polyline(coords,{color:'#b88945',weight:3,dashArray:'6 7',opacity:.82,interactive:false}).addTo(map));
