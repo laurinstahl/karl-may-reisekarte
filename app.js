@@ -159,7 +159,7 @@ function drawRoute(){
    // remain visible as markers but are omitted from the line.
    const mapped=places.filter(p=>p.book===6&&Number.isFinite(p.lat)&&Number.isFinite(p.lng)&&p.sourcePage);
    const pageNumber=p=>{
-    const match=String(p.sourcePage).match(/S\\.\\s*(\\d+)/);
+    const match=String(p.sourcePage).match(/S\.\s*(\d+)/);
     return match?Number(match[1]):Number.MAX_SAFE_INTEGER;
    };
    mapped.sort((a,b)=>pageNumber(a)-pageNumber(b));
