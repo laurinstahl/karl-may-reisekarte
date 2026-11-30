@@ -34,3 +34,17 @@ document.getElementById('chapter').addEventListener('change',e=>{document.queryS
 document.getElementById('fit').addEventListener('click',()=>{activeId=null;renderList();drawMap();});
 document.getElementById('toggleLabels').addEventListener('click',e=>{labelsVisible=!labelsVisible;e.currentTarget.setAttribute('aria-pressed',String(labelsVisible));e.currentTarget.textContent=labelsVisible?'Ortsnamen':'Namen aus';drawMap();});
 drawMap();renderList();
+function reportMapHealth(){
+ const status=document.getElementById('mapHealth');
+ const svg=map.querySelector('svg.atlas-svg');
+ if(!status)return;
+ if(!svg){status.textContent='KARTE FEHLER · SVG fehlt';status.classList.add('is-error');return;}
+ const rect=svg.getBoundingClientRect();
+ const markerCount=svg.querySelectorAll('.map-point').length;
+ const visible=rect.width>1&&rect.height>1&&getComputedStyle(svg).display!=='none'&&getComputedStyle(svg).visibility!=='hidden';
+ if(visible){status.textContent='KARTE IM LAYOUT · '+Math.round(rect.width)+' × '+Math.round(rect.height)+' px · '+markerCount+' Marker';status.classList.remove('is-error');}
+ else{status.textContent='KARTE FEHLER · SVG '+Math.round(rect.width)+' × '+Math.round(rect.height)+' px';status.classList.add('is-error');}
+}
+requestAnimationFrame(reportMapHealth);
+window.addEventListener('resize',()=>requestAnimationFrame(reportMapHealth));
+
