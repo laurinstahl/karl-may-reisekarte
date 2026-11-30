@@ -32,7 +32,7 @@
   loadScript(urls[index],function(err){
    if(err||!window.L){loadLeaflet(urls,index+1);return;}
    report('Leaflet geladen – starte Atlas…',false);
-   loadScript('app.js?v=map-fix-20261130-1411',function(appErr){
+   loadScript('app.js?v=map-fix-20261130-1445',function(appErr){
     if(appErr)report('Atlas-Script konnte nicht geladen werden: '+appErr.message);
     else setTimeout(function(){if(status&&status.textContent.indexOf('Atlas…')!==-1)report('Atlas-Initialisierung blieb hängen.');},4000);
    });
