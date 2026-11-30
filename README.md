@@ -9,8 +9,7 @@ Ein interaktiver, responsiver Kartenprototyp für Reisewege in Karl Mays Werken.
 - Bandübergänge zeigen die erzählerische Fortsetzung statt sechs isolierter Karten.
 - Der Ortsregister-Ausbau für Band 6 enthält 28 im Text auftauchende Orts-/Landschaftsnamen; unklare Namen bleiben ohne präzise Koordinate.
 - Die Liste ist bewusst nicht als vollständig ausgegeben, solange die Volltextprüfung aller sechs Bände nicht abgeschlossen ist.
-- Die Ortsliste und Karte reagieren auf die Band-Auswahl.
-- Ortsanker sind bewusst als **vorläufig** markiert; Kapitelzuordnung und exakte Figurenroute werden erst nach Textprüfung als bestätigt ausgewiesen.
+
 
 ## Datenqualität und Grenzen
 
@@ -44,10 +43,11 @@ Workflow liegt unter `.github/workflows/pages.yml`. Einmalig im Repository unter
 
 ## Quellen zur Textprüfung
 
-- [Karl-May-Gesellschaft: Orientzyklus – Primärtexte und Textgeschichte](https://www.karl-may-gesellschaft.de/kmg/primlit/reise/orient/index.htm)
+- [Karl-May-Wiki: Stationen der Reise der Helden im Orientzyklus](https://www.karl-may-wiki.de/index.php/Orientzyklus) (sekundäres Register; Primärtextabgleich bleibt erforderlich)
 - [Karl-May-Gesellschaft: Der Schut – Hausschatz-Fassung](https://www.karl-may-gesellschaft.de/kmg/primlit/reise/orient/schut/schut-hs.htm)
 - [Karl-May-Gesellschaft: Von Arnauten und Skipetaren – Diskussion historischer Ortsnamen und unsicherer Identifikationen](https://www.karl-may-gesellschaft.de/kmg/seklit/JbKMG/1994/247.htm)
 
+- [Karl-May-Gesellschaft: Orientzyklus – Primärtexte und Textgeschichte](https://www.karl-may-gesellschaft.de/kmg/primlit/reise/orient/index.htm)
 - [Karl-May-Gesellschaft: Durch die Wüste](https://www.karl-may-gesellschaft.de/kmg/primlit/reise/orient/wueste/index.htm)
 - [Karl-May-Wiki: Durch die Wüste](https://karl-may-wiki.de/index.php/Durch_die_W%C3%BCste_(GR1))
 - [Project Gutenberg](https://www.gutenberg.org/files/29336/29336-h/29336-h.htm)
