@@ -194,6 +194,18 @@ function changeBook(value){
  selectedBook=value;activeId=null;
  const book=value==='all'?null:books.find(b=>b.id===Number(value));
  document.getElementById('bookContinuity').textContent=book?book.continuity:'Der Orientzyklus ist keine Folge von sechs voneinander getrennten Reisen: mehrere Erzählstränge setzen sich über Buchgrenzen hinweg fort. Die Textausgabe von 1892 teilt fortlaufende Erzählungen auf mehrere Bände auf.'
+ const journey=document.getElementById('journeySummary');
+ if(journey){
+  const links={
+   '1':'Band 1 → 2: „Giölgeda padishanün“ setzt sich in Band 2 fort.',
+   '2':'Band 1 → 2: „Giölgeda padishanün“ endet in Band 2; danach beginnt „Reise-Abenteuer in Kurdistan“.',
+   '3':'Band 3 → 4: „Der letzte Ritt“ läuft in Band 4 weiter.',
+   '4':'Band 3 → 4: „Der letzte Ritt“; Band 4 beginnt außerdem bereits „Durch das Land der Skipetaren“.',
+   '5':'Band 4 → 5 → 6: „Durch das Land der Skipetaren“ setzt sich über beide Bandgrenzen hinweg fort.',
+   '6':'Band 4 → 5 → 6: Abschluss der Skipetaren-Erzählung. Der Rih-Anhang ist ein später ergänzter, nur lose verbundener Text.'
+  };
+  journey.textContent=book?links[String(book.id)]:'Erzählverbindungen: Band 1 → 2 · Band 3 → 4 · Band 4 → 5 → 6';
+ }
  document.getElementById('bookNumber').textContent=book?String(book.id).padStart(2,'0'):'00';
  document.getElementById('bookTitle').textContent=book?book.title:'Gesamter Orientzyklus';
  document.querySelector('.map-top .eyebrow').textContent='KARTE / '+(book?String(book.id).padStart(2,'0'):'00');
