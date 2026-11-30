@@ -63,3 +63,14 @@ html,body{min-height:100%;}
 #map .km-marker-wrap{background:transparent;border:0}
 .map-health{z-index:402}
 @media(max-width:760px){#map{min-height:0!important}.map-health{top:74px;left:10px}}
+
+
+/* Fix: Leaflet initialized while its grid parent had no definite height */
+.shell{height:100dvh!important;min-height:640px!important;grid-template-rows:minmax(0,1fr)!important}
+.map-wrap{height:100dvh!important;min-height:640px!important;align-self:stretch!important}
+#map{height:auto!important;min-height:0!important;top:75px!important;bottom:0!important}
+@media(max-width:760px){
+ .shell{height:auto!important;min-height:100dvh!important;grid-template-rows:auto!important}
+ .map-wrap{height:62dvh!important;min-height:420px!important}
+ #map{top:65px!important;bottom:0!important;min-height:0!important}
+}
