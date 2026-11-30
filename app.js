@@ -70,7 +70,7 @@ const stationNames={
  3:'Großer Zab|Garran|Djalah|Beni Seyd|Ghadhim|Bagdad|Hilla|Birs Nimrud|Samara|Tekrit|Thatar|El Deïr|Damaskus|Salehiëh|Kubbet en Nassr|Dümar|Es Suk|Sebdani|Schijit|Sorheïr|Baalbeck|Dschead|Aïn Ata|Tripoli|Beirut|Stambul|Tschatalsche|Indschigis|Wisa|Kirkilissar|Adrianopel',
  4:'Bu-kiöj|Geren|Dere-Kiöj|Koschikawak|Dschnibaschlü|Kabatsch|Mastanly|Stajanowa|Maden|Topoklu|Ismilan|Nastan|Kara-Bulak|Barutin|Dubnitza|Nevrekup|Menlik|Derbend|Jenikoi|Tekirlik|Radowa|Dabila|Ostromdscha',
  5:'Radowitsch|Karbinzy|Warzy|Sbiganzy|Jerßely|Kilissely|Guriler|Rumelia',
- 6:'Treska-Konak|Glogovik|Juwelenhöhle|Kolutschin|Rugova|Pacha|Newera-Khan|Gori|Skala|Skutari|Antivari'
+ 6:'Treska-Konak|Glogovik|Juwelenhöhle|Kolutschin|Rugova|Pacha|Newera-Khan|Gori|Skala|Skutari|Antivari|Saloniki|Uskub'
 };
 const knownCoordinates={
  'Kairo':[30.0444,31.2357],'Tripolis':[32.8872,13.1913],'Kufarah':[24.18,23.31],
@@ -134,20 +134,24 @@ function updateHealth(){
 function drawRoute(){
  routeLayers.forEach(layer=>{if(map)map.removeLayer(layer);});routeLayers=[];
  if(!map)return;
- // Only draw route legs explicitly verified against the text; no connecting guesses between unrelated markers.
- const legs=[
-  {book:6,from:'6-skutari',to:'6-antivari',kind:'Landweg'},
-  {book:6,from:'6-antivari',to:'6-saloniki',kind:'Schiff'},
-  {book:6,from:'6-saloniki',to:'6-uskub',kind:'Bahn'}
- ];
- const allowed=selectedBook==='all'||selectedBook==='6';
- if(!allowed)return;
- const count=Math.ceil(legs.length*progress/100);
- legs.slice(0,count).forEach(leg=>{
-  const a=places.find(p=>p.id===leg.from),b=places.find(p=>p.id===leg.to);
-  if(!a||!b||!Number.isFinite(a.lat)||!Number.isFinite(b.lat))return;
-  routeLayers.push(L.polyline([[a.lat,a.lng],[b.lat,b.lng]],{color:'#b88945',weight:3,dashArray:'6 8',opacity:.8,interactive:false}).addTo(map));
+ const ids=selectedBook==='all'?books.map(b=>b.id):[Number(selectedBook)];
+ // Schematic route polylines follow the secondary station index in text order.
+ // Unlocated named places remain in the register and are not given invented coordinates.
+ ids.forEach(bookId=>{
+  const sequence=stationRecords.filter(p=>p.book===bookId).sort((a,b)=>a.routeOrder-b.routeOrder);
+  const total=sequence.length,shown=Math.max(1,Math.ceil(total*progress/100));
+  const coords=sequence.slice(0,shown).filter(p=>Number.isFinite(p.lat)&&Number.isFinite(p.lng)).map(p=>[p.lat,p.lng]);
+  if(coords.length>1)routeLayers.push(L.polyline(coords,{color:'#b88945',weight:2,dashArray:'5 8',opacity:.48,interactive:false}).addTo(map));
  });
+ // Primary-text-confirmed final journey legs in volume 6.
+ if(selectedBook==='all'||selectedBook==='6'){
+  const verified=[['6-skutari','6-antivari'],['6-antivari','6-saloniki'],['6-saloniki','6-uskub']];
+  verified.forEach(([from,to])=>{
+   const a=places.find(p=>p.id===from),b=places.find(p=>p.id===to);
+   if(a&&b&&Number.isFinite(a.lat)&&Number.isFinite(b.lat))
+    routeLayers.push(L.polyline([[a.lat,a.lng],[b.lat,b.lng]],{color:'#3f5c4d',weight:3,dashArray:'4 6',opacity:.9,interactive:false}).addTo(map));
+  });
+ }
 }
 function fitPlaces(){
  if(!map)return;const list=visiblePlaces();
