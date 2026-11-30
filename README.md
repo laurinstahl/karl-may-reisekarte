@@ -2,6 +2,26 @@
 
 Ein interaktiver, responsiver Kartenprototyp für Reisewege in Karl Mays Werken.
 
+## Aktueller Stand
+
+- Alle sechs Bände des Orientzyklus sind auswählbar, zusätzlich eine Gesamtansicht.
+- Jeder Band besitzt eigene geografische Ortsanker und eine getrennte Orientierungslinie.
+- Die Ortsliste und Karte reagieren auf die Band-Auswahl.
+- Ortsanker sind bewusst als **vorläufig** markiert; Kapitelzuordnung und exakte Figurenroute werden erst nach Textprüfung als bestätigt ausgewiesen.
+
+## Datenqualität und Grenzen
+
+Die aktuelle Erweiterung ist die vollständige **Bandstruktur** des Orientzyklus, aber noch keine abschließend textkritisch verifizierte Routenrekonstruktion. Ortsmarker in den Bänden 2–6 dienen vorerst der geografischen Orientierung. Die gestrichelten Linien verbinden Anker innerhalb eines Bandes und sind keine belegten Reiserouten. Orte, Reihenfolge und Kapitelverweise müssen anhand der Primärtexte einzeln geprüft werden.
+
+## Bände
+
+1. Durch die Wüste
+2. Durchs wilde Kurdistan
+3. Von Bagdad nach Stambul
+4. In den Schluchten des Balkan
+5. Durch das Land der Skipetaren
+6. Der Schut
+
 ## Aktueller MVP
 
 - Karte mit geografischen Ortsankern im Orient
