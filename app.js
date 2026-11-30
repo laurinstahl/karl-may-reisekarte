@@ -1,10 +1,10 @@
 const books=[
- {id:1,title:'Durch die Wüste',region:'Ägypten · Sinai · Arabische Halbinsel',source:'Textabgleich offen'},
- {id:2,title:'Durchs wilde Kurdistan',region:'Kurdistan · Nordmesopotamien',source:'Textabgleich offen'},
- {id:3,title:'Von Bagdad nach Stambul',region:'Mesopotamien · Anatolien · Istanbul',source:'Textabgleich offen'},
- {id:4,title:'In den Schluchten des Balkan',region:'Istanbul · Balkan',source:'Textabgleich offen'},
- {id:5,title:'Durch das Land der Skipetaren',region:'Albanien · Westbalkan',source:'Textabgleich offen'},
- {id:6,title:'Der Schut',region:'Westbalkan · Adriaraum',source:'Textabgleich offen'}
+ {id:1,title:'Durch die Wüste',region:'Ägypten · Sinai · Arabische Halbinsel',source:'Textabgleich offen',continuity:'Die Erzählung Giölgeda padishanün beginnt in Band 1 und setzt sich in Band 2, Kapitel 1–4, fort.'},
+ {id:2,title:'Durchs wilde Kurdistan',region:'Kurdistan · Nordmesopotamien',source:'Textabgleich offen',continuity:'Band 2 schließt Giölgeda padishanün ab und enthält anschließend Reise-Abenteuer in Kurdistan. Band 3 beginnt mit einem neuen Erzählabschnitt.'},
+ {id:3,title:'Von Bagdad nach Stambul',region:'Mesopotamien · Anatolien · Istanbul',source:'Textabgleich offen',continuity:'Band 3 bündelt Die Todes-Karavane, In Damaskus und Baalbeck, Stambul und den Anfang von Der letzte Ritt. Der letzte Ritt läuft in Band 4 weiter.'},
+ {id:4,title:'In den Schluchten des Balkan',region:'Istanbul · Balkan',source:'Textabgleich offen',continuity:'Band 4 enthält den Hauptteil von Der letzte Ritt und bereits den Anfang von Durch das Land der Skipetaren; diese Erzählung setzt sich in Band 5 fort.'},
+ {id:5,title:'Durch das Land der Skipetaren',region:'Albanien · Westbalkan',source:'Textabgleich offen',continuity:'Die Skipetaren-Erzählung geht aus Band 4 hervor und setzt sich in Band 6 fort.'},
+ {id:6,title:'Der Schut',region:'Westbalkan · Adriaraum',source:'Textabgleich offen',continuity:'Der Schut schließt die Skipetaren-Erzählung ab. Der Anhang über Rihs Tod ist laut Karl-May-Gesellschaft nur lose mit der Haupterzählung verbunden.'}
 ];
 const places=[
  // Band 1 – vorhandene Arbeitsanker, keine bestätigte Figurenroute
@@ -29,7 +29,7 @@ const places=[
  {id:'4-plovdiv',book:4,name:'Plowdiw',lat:42.1354,lng:24.7453,region:'Bulgarien',note:'Orientierungsanker im Balkan; keine bestätigte Szene oder Reihenfolge.'},
  {id:'4-sofia',book:4,name:'Sofia',lat:42.6977,lng:23.3219,region:'Bulgarien',note:'Geografischer Referenzpunkt; Textabgleich offen.'},
  // Band 5 – Albanien / Skipetaren
- {id:'5-shkoder',book:5,name:'Shkodra',lat:42.0683,lng:19.5126,region:'Albanien',note:'Regionaler Orientierungsanker für den albanischen Handlungsraum; genaue Textstelle offen.'},
+ {id:'5-shkoder',book:5,name:'Skutari',modernName:'Shkodër',aliases:['Scutari','Schkodra','Shkodra'],lat:42.0683,lng:19.5126,region:'Albanien',note:'Im Roman steht die historische Namensform „Skutari“. Shkodër/Shkodra ist die heutige Namensform, nicht der hier verwendete Romanname.'},
  {id:'5-tirana',book:5,name:'Tirana',lat:41.3275,lng:19.8187,region:'Albanien',note:'Geografischer Referenzpunkt; nicht als belegter Handlungsschauplatz markiert.'},
  {id:'5-durres',book:5,name:'Durrës',lat:41.3246,lng:19.4565,region:'Albanien · Adriaküste',note:'Küstenanker zur Orientierung; konkrete Station/Kapitel offen.'},
  {id:'5-montenegro',book:5,name:'Montenegro',lat:42.7087,lng:19.3744,region:'Westbalkan',note:'Großräumiger Referenzanker; keine exakte Route.'},
@@ -37,7 +37,7 @@ const places=[
  {id:'6-sarajevo',book:6,name:'Sarajevo',lat:43.8563,lng:18.4131,region:'Bosnien und Herzegowina',note:'Regionaler Orientierungsanker; Textbezug und Kapitelposition offen.'},
  {id:'6-mostar',book:6,name:'Mostar',lat:43.3438,lng:17.8078,region:'Herzegowina',note:'Geografischer Referenzpunkt; nicht als belegte Szene ausgewiesen.'},
  {id:'6-montenegro',book:6,name:'Montenegro',lat:42.7087,lng:19.3744,region:'Westbalkan',note:'Großräumiger Orientierungsanker für den Adriaraum; genaue Route offen.'},
- {id:'6-shkoder',book:6,name:'Shkodra',lat:42.0683,lng:19.5126,region:'Albanien',note:'Geografischer Referenzpunkt; Textabgleich offen.'}
+ {id:'6-shkoder',book:6,name:'Skutari',modernName:'Shkodër',aliases:['Scutari','Schkodra','Shkodra'],lat:42.0683,lng:19.5126,region:'Albanien',note:'Romanname: Skutari. Moderne Entsprechung: Shkodër. Aliasformen sind Suchhilfen, keine Behauptung zur Schreibweise im Text.'}
 ];
 let selectedBook='all',activeId=null,labelsVisible=true,progress=100;
 const mapNode=document.getElementById('map'),mapHealth=document.getElementById('mapHealth');
@@ -50,6 +50,7 @@ function initMap(){
  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a>',crossOrigin:true})
  .on('tileload',()=>{loadedTiles++;updateHealth();}).on('tileerror',()=>{failedTiles++;updateHealth();}).addTo(map);
  places.forEach((p,i)=>{
+  if(!Number.isFinite(p.lat)||!Number.isFinite(p.lng))return;
   const icon=L.divIcon({className:'km-marker-wrap',html:'<div class="km-marker uncertain"><span>'+p.book+'</span></div>',iconSize:[28,28],iconAnchor:[14,27],popupAnchor:[0,-25]});
   const marker=L.marker([p.lat,p.lng],{icon,title:p.name,alt:p.name});
   marker.bindPopup('<div class="popup-title">'+p.name+'</div><span class="popup-tag">BAND '+String(p.book).padStart(2,'0')+' · ORIENTIERUNGSANKER</span><div class="popup-copy">'+p.note+'</div>');
@@ -63,11 +64,11 @@ function renderMapLayers(){
  if(!map)return;
  Object.values(markers).forEach(m=>{if(map.hasLayer(m))map.removeLayer(m);});
  routeLayers.forEach(l=>map.removeLayer(l));routeLayers=[];
- const list=visiblePlaces();
+ const list=visiblePlaces().filter(p=>markers[p.id]);
  list.forEach(p=>markers[p.id].addTo(map));
  const bookIds=selectedBook==='all'?books.map(b=>b.id):[Number(selectedBook)];
  bookIds.forEach(bookId=>{
-  const line=list.filter(p=>p.book===bookId).map(p=>[p.lat,p.lng]);
+  const line=list.filter(p=>p.book===bookId&&Number.isFinite(p.lat)&&Number.isFinite(p.lng)).map(p=>[p.lat,p.lng]);
   if(line.length>1)routeLayers.push(L.polyline(line,{color:'#b88945',weight:3,dashArray:'6 8',opacity:.68,interactive:false}).addTo(map));
  });
  updateHealth();
@@ -87,7 +88,7 @@ function drawRoute(){
  if(!map)return;
  const ids=selectedBook==='all'?books.map(b=>b.id):[Number(selectedBook)];
  ids.forEach(bookId=>{
-  const line=list.filter(p=>p.book===bookId);
+  const line=list.filter(p=>p.book===bookId&&Number.isFinite(p.lat)&&Number.isFinite(p.lng));
   const count=Math.max(1,Math.ceil(line.length*progress/100));
   const coords=line.slice(0,count).map(p=>[p.lat,p.lng]);
   if(coords.length>1)routeLayers.push(L.polyline(coords,{color:'#b88945',weight:3,dashArray:'6 8',opacity:.68,interactive:false}).addTo(map));
@@ -95,7 +96,7 @@ function drawRoute(){
 }
 function fitPlaces(){
  if(!map)return;const list=visiblePlaces();
- if(list.length)map.fitBounds(L.latLngBounds(list.map(p=>[p.lat,p.lng])).pad(.16),{animate:false});
+ const mapped=list.filter(p=>Number.isFinite(p.lat)&&Number.isFinite(p.lng));if(mapped.length)map.fitBounds(L.latLngBounds(mapped.map(p=>[p.lat,p.lng])).pad(.16),{animate:false});
 }
 function renderList(){
  const list=visiblePlaces(),container=document.getElementById('places');
@@ -114,6 +115,7 @@ function selectPlace(id,pan=true){
 function changeBook(value){
  selectedBook=value;activeId=null;
  const book=value==='all'?null:books.find(b=>b.id===Number(value));
+ document.getElementById('bookContinuity').textContent=book?book.continuity:'Der Orientzyklus ist keine Folge von sechs voneinander getrennten Reisen: mehrere Erzählstränge setzen sich über Buchgrenzen hinweg fort. Die Textausgabe von 1892 teilt fortlaufende Erzählungen auf mehrere Bände auf.'
  document.getElementById('bookNumber').textContent=book?String(book.id).padStart(2,'0'):'00';
  document.getElementById('bookTitle').textContent=book?book.title:'Gesamter Orientzyklus';
  document.querySelector('.map-top .eyebrow').textContent='KARTE / '+(book?String(book.id).padStart(2,'0'):'00');
