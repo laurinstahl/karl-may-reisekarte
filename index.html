@@ -4,13 +4,14 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Karl May — Reiseatlas</title>
 <meta name="description" content="Ein interaktiver Atlas zu den Reisewegen in Karl Mays Werken.">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><link rel="stylesheet" href="style.css?v=map-height-fix-4"></head>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><link rel="stylesheet" href="style.css?v=orientzyklus-1"></head>
 <body>
 <div class="shell">
 <aside class="sidebar">
 <header class="brand"><div class="brand-mark">KM</div><div><div class="eyebrow">LITERARISCHER ATLAS</div><h1>Karl May<br><span>Reiseatlas</span></h1></div></header>
-<div class="book-label"><span class="book-number">01</span><div><small>ORIENTZYKLUS</small><strong>Durch die Wüste</strong></div><span class="tag">MVP</span></div>
-<section class="intro"><p>Auf den Spuren von Kara Ben Nemsi – Orte, Wege und Schauplätze der Erzählung.</p></section>
+<div class="book-label"><span class="book-number" id="bookNumber">00</span><div class="book-label-title"><small>ORIENTZYKLUS · 6 BÄNDE</small><strong id="bookTitle">Gesamter Orientzyklus</strong></div><span class="tag">ATLAS</span></div>
+<div class="book-switch"><label for="bookSelect">Band auswählen</label><select id="bookSelect"><option value="all">Gesamter Orientzyklus</option><option value="1">01 · Durch die Wüste</option><option value="2">02 · Durchs wilde Kurdistan</option><option value="3">03 · Von Bagdad nach Stambul</option><option value="4">04 · In den Schluchten des Balkan</option><option value="5">05 · Durch das Land der Skipetaren</option><option value="6">06 · Der Schut</option></select></div>
+<section class="intro"><p>Auf den Spuren von Kara Ben Nemsi – sechs Bände, ein zusammenhängender literarischer Reiseatlas.</p></section>
 <div class="section-heading"><span>REISEVERLAUF</span><span id="stopCount">—</span></div>
 <div class="chapter-control"><label for="chapter">Ansicht</label><select id="chapter"><option value="all">Alle Ortsanker · unzugeordnet</option><option value="review">Quellenprüfung offen</option></select><div class="range-row"><input id="progress" type="range" min="0" max="100" value="100"><span id="progressLabel">100%</span></div></div>
 <div class="legend"><span><i class="dot uncertain"></i>Geografischer Ortsanker</span><span>Keine Kapitelzuordnung</span></div>
@@ -19,5 +20,5 @@
 </aside>
 <main class="map-wrap"><div class="map-top"><div><div class="eyebrow">KARTE / 01</div><strong>Orient · geografische Orientierung</strong></div><div class="map-actions"><button id="fit" title="Alle Orte anzeigen">↗ <span>Route zeigen</span></button><button id="toggleLabels" aria-pressed="true">Ortsnamen</button></div><div id="map" role="region" aria-label="Interaktive Karte Ägypten, Sinai und Arabische Halbinsel"></div><div id="mapHealth" class="map-health" role="status" aria-live="polite">KARTE: Lade echte Karte…</div><div class="map-note"><span class="note-symbol">i</span><span>Vorläufige geografische Anker – nicht als belegte Figurenroute oder Kapitelabfolge zu verstehen.</span></div><div class="map-credit">Kartendaten © OpenStreetMap-Mitwirkende</div></main>
 </div>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="app.js?v=map-height-fix-4"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="app.js?v=orientzyklus-1"></script>
 </body></html>
