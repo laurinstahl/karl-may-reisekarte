@@ -152,23 +152,28 @@ function drawRoute(){
  routeLayers.forEach(layer=>{if(map)map.removeLayer(layer);});routeLayers=[];
  if(!map)return;
  const ids=selectedBook==='all'?books.map(b=>b.id):[Number(selectedBook)];
- // Schematic route polylines follow the secondary station index in text order.
- // Unlocated named places remain in the register and are not given invented coordinates.
  ids.forEach(bookId=>{
+  if(bookId===6){
+   // Narrative sequence of Der Schut. Several intermediate names (Glogovik,
+   // Kolutschin, Pacha, Newera-Khan, Gori, Skala) are textually named but
+   // not securely georeferenced, so the route line only joins mapped anchors.
+   const routeStops=['6-treska-konak','6-glogovik','6-kolutschin','6-rugova','6-newera-khan','6-pacha','6-gori','6-skala','6-skutari','6-antivari'];
+   const mapped=routeStops.map(id=>places.find(p=>p.id===id)).filter(Boolean);
+   const count=Math.max(1,Math.ceil(mapped.length*progress/100));
+   const coords=mapped.slice(0,count).filter(p=>Number.isFinite(p.lat)&&Number.isFinite(p.lng)).map(p=>[p.lat,p.lng]);
+   if(coords.length>1)routeLayers.push(L.polyline(coords,{color:'#3f5c4d',weight:4,dashArray:'7 7',opacity:.9,interactive:false}).addTo(map));
+   const a=places.find(p=>p.id==='6-skutari'),b=places.find(p=>p.id==='6-antivari');
+   if(a&&b&&Number.isFinite(a.lat)&&Number.isFinite(b.lat))
+    routeLayers.push(L.polyline([[a.lat,a.lng],[b.lat,b.lng]],{color:'#b88945',weight:4,opacity:.95,interactive:false}).addTo(map));
+   continue;
+  }
+  // Other volumes retain the secondary station index, clearly provisional
+  // until each segment is verified against the primary text.
   const sequence=stationRecords.filter(p=>p.book===bookId).sort((a,b)=>a.routeOrder-b.routeOrder);
   const total=sequence.length,shown=Math.max(1,Math.ceil(total*progress/100));
   const coords=sequence.slice(0,shown).filter(p=>Number.isFinite(p.lat)&&Number.isFinite(p.lng)).map(p=>[p.lat,p.lng]);
   if(coords.length>1)routeLayers.push(L.polyline(coords,{color:'#b88945',weight:2,dashArray:'5 8',opacity:.48,interactive:false}).addTo(map));
  });
- // Primary-text-confirmed final journey legs in volume 6.
- if(selectedBook==='all'||selectedBook==='6'){
-  const verified=[['6-skutari','6-antivari'],['6-antivari','6-saloniki'],['6-saloniki','6-uskub']];
-  verified.forEach(([from,to])=>{
-   const a=places.find(p=>p.id===from),b=places.find(p=>p.id===to);
-   if(a&&b&&Number.isFinite(a.lat)&&Number.isFinite(b.lat))
-    routeLayers.push(L.polyline([[a.lat,a.lng],[b.lat,b.lng]],{color:'#3f5c4d',weight:3,dashArray:'4 6',opacity:.9,interactive:false}).addTo(map));
-  });
- }
 }
 function fitPlaces(){
  if(!map)return;const list=visiblePlaces();
