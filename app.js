@@ -75,7 +75,7 @@ const places=[
  {id:'6-rieka',book:6,name:'Rieka',region:'Westbalkan · Lage offen',note:'Textgenannter Ort; nicht ohne Prüfung modern verortet.',stationSource:'Hausschatz-Variante; im GR06-Text noch nicht verifiziert'},
  {id:'6-pacha',book:6,name:'Pacha',region:'Albanien · Lage offen',note:'Textname; mögliche Gleichsetzung mit Puka ist in der Forschung nicht sicher.',sourcePage:'GR06 (1892), S. 152'},
  {id:'6-spassa',book:6,name:'Spasia',aliases:['Spassa'],region:'Albanien · Lage offen',note:'Textgenannter Ort; keine sichere moderne Entsprechung.',sourcePage:'GR06 (1892), S. 307, 474'},
- {id:'6-joska',book:6,name:'Joska',region:'Westbalkan · Lage offen',note:'Im Text genannter Tal-/Flussname; nicht präzise georeferenziert.',sourcePage:'GR06 (1892), S. 474',
+ {id:'6-joska',book:6,name:'Joska',region:'Westbalkan · Lage offen',note:'Im Text genannter Tal-/Flussname; nicht präzise georeferenziert.',sourcePage:'GR06 (1892), S. 474'},
  {id:'6-karanirwan-khan',book:6,name:'Karanirwan-Khan',region:'Fiktiver/unsicherer Schauplatz',note:'Textgenannter Khan; kein bestätigter heutiger Ort, daher ohne Koordinate.',sourcePage:'GR06 (1892), S. 4, 201–203'},
 
 
