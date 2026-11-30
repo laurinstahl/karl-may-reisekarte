@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Karl May — Reiseatlas</title>
 <meta name="description" content="Ein interaktiver Atlas zu den Reisewegen in Karl Mays Werken.">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><link rel="stylesheet" href="style.css?v=atlas-browse-v8"></head>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><link rel="stylesheet" href="style.css?v=atlas-browse-v8-1"></head>
 <body>
 <div class="shell">
 <aside class="sidebar">
@@ -13,12 +13,12 @@
 <div class="book-switch"><label for="bookSelect">Band auswählen</label><select id="bookSelect"><option value="all">Gesamter Orientzyklus</option><option value="1">01 · Durch die Wüste</option><option value="2">02 · Durchs wilde Kurdistan</option><option value="3">03 · Von Bagdad nach Stambul</option><option value="4">04 · In den Schluchten des Balkan</option><option value="5">05 · Durch das Land der Skipetaren</option><option value="6">06 · Der Schut</option></select><div id="bookContinuity" class="book-continuity">Bandgrenzen folgen der Buchausgabe von 1892; mehrere Erzählungen laufen über Bandgrenzen hinweg weiter.</div><div id="journeySummary" class="journey-summary" aria-live="polite">Erzählverbindungen: Band 1 → 2 · Band 3 → 4 · Band 4 → 5 → 6</div></div>
 <section class="intro"><p>Auf den Spuren von Kara Ben Nemsi – sechs Bände, ein zusammenhängender literarischer Reiseatlas.</p></section>
 <div class="section-heading"><span>REISEVERLAUF</span><span id="stopCount">—</span></div>
-<div class="chapter-control"><label for="chapter">Ansicht</label><select id="chapter"><option value="all">Alle Ortsnamen</option><option value="review">Nur Einträge mit Quellenhinweis</option></select><div class="range-row"><input id="progress" type="range" min="0" max="100" value="100"><span id="progressLabel">100%</span></div></div>
+<div class="chapter-control"><label for="chapter">Ansicht</label><select id="chapter"><option value="all">Alle Registereinträge</option><option value="review">Nur Einträge mit Quellenhinweis</option></select><div class="range-row"><input id="progress" type="range" min="0" max="100" value="100"><span id="progressLabel">100%</span></div></div>
 <div class="legend"><span><i class="dot uncertain"></i>Ortsname / Lage teils offen</span><span>Quellenstatus je Eintrag</span></div><div class="place-search"><label for="placeSearch">Ortsregister durchsuchen</label><input id="placeSearch" type="search" placeholder="Originalname oder heutiger Name…"></div>
 <div id="places" class="places" aria-live="polite"></div>
 <footer><div class="status-line"><span class="status-dot"></span>Arbeitsstand · Quellenprüfung offen</div><p>Geografische Zuordnungen und Route werden schrittweise mit dem Text abgeglichen. Vorläufige Marker sind ausdrücklich gekennzeichnet.</p><a href="https://www.karl-may-gesellschaft.de/kmg/primlit/reise/orient/index.htm" target="_blank" rel="noopener">Primärtexte aller sechs Bände · Karl-May-Gesellschaft ↗</a></footer>
 </aside>
 <main class="map-wrap"><div class="map-top"><div><div class="eyebrow">KARTE / 00</div><strong>Orient · alle sechs Bände</strong></div><div class="map-actions"><button id="fit" title="Alle Orte anzeigen">↗ <span>Route zeigen</span></button><button id="toggleLabels" aria-pressed="true">Ortsnamen</button></div><div id="map" role="region" aria-label="Interaktive Karte Ägypten, Sinai und Arabische Halbinsel"></div><div id="mapHealth" class="map-health" role="status" aria-live="polite">KARTE: Lade echte Karte…</div><div class="map-note"><span class="note-symbol">i</span><span>Gestrichelte Linien: Reihenfolge aus dem sekundären Ortsregister, noch am Primärtext zu prüfen. Die Erzählstränge gehen über Bandgrenzen weiter: 1→2, 3→4 und 4→5→6. Ortsnamen bleiben in der Romanform erhalten.</span></div><div class="map-credit">Kartendaten © OpenStreetMap-Mitwirkende</div></main>
 </div>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="app.js?v=atlas-browse-v8"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="app.js?v=atlas-browse-v8-1"></script>
 </body></html>
