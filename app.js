@@ -181,6 +181,16 @@ function drawRoute(){
   const coords=sequence.slice(0,shown).filter(p=>Number.isFinite(p.lat)&&Number.isFinite(p.lng)).map(p=>[p.lat,p.lng]);
   if(coords.length>1)routeLayers.push(L.polyline(coords,{color:'#b88945',weight:3,dashArray:'6 7',opacity:.82,interactive:false}).addTo(map));
  });
+ // Band 1 -> Band 2 continuity in the Mosul / Sheikh Adi / Amadijah area.
+ // These are the mapped textual station markers; intermediate places without
+ // secure coordinates are omitted, so this is a provisional dashed connection.
+ if(selectedBook==='all'||selectedBook==='1'||selectedBook==='2'){
+  const continuationIds=['route-station-1-26','route-station-1-28','route-station-2-5','2-kurdistan'];
+  const continuation=continuationIds.map(id=>places.find(p=>p.id===id)).filter(p=>p&&Number.isFinite(p.lat)&&Number.isFinite(p.lng));
+  const shown=Math.max(1,Math.ceil(continuation.length*progress/100));
+  const coords=continuation.slice(0,shown).map(p=>[p.lat,p.lng]);
+  if(coords.length>1)routeLayers.push(L.polyline(coords,{color:'#b88945',weight:4,dashArray:'5 6',opacity:.95,interactive:false}).addTo(map));
+ }
 }
 function fitPlaces(){
  if(!map)return;const list=visiblePlaces();
