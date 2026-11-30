@@ -107,3 +107,8 @@ html,body{min-height:100%;}
 
 .book-continuity{font-size:11px;line-height:1.55;color:var(--muted);background:#f3f0e8;border-left:2px solid var(--gold);padding:9px 10px;margin:0 0 14px}
 @media(max-width:760px){.book-continuity{font-size:12px;margin-bottom:12px}}
+
+.place-search{padding:10px 0 12px}
+.place-search label{display:block;font-size:11px;color:#666b63;margin:0 0 6px}
+.place-search input{width:100%;border:1px solid var(--line);border-radius:2px;background:#fffdf8;padding:10px 11px;color:var(--ink);font:12px 'DM Sans',sans-serif;outline-offset:2px}
+.place-search input:focus{border-color:var(--green)}
