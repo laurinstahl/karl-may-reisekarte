@@ -171,7 +171,7 @@ function drawRoute(){
   // Use the georeferenced book-specific anchor stops as a visible provisional route.
   // The anchors are explicitly marked as approximate until checked chapter by chapter.
   const routeStopIds={
-   1:['1-cairo','1-suez','1-sinai','1-aqaba','1-mecca'],
+   1:stationRecords.filter(p=>p.book===1&&Number.isFinite(p.lat)&&Number.isFinite(p.lng)).sort((a,b)=>a.routeOrder-b.routeOrder),
    2:['2-diyarbakir','2-mardin','2-mosul','2-kurdistan'],
    3:['3-baghdad','3-mosul','3-aleppo','3-istanbul'],
    4:['4-istanbul','4-edirne','4-plovdiv','4-sofia','route-station-4-16'],
