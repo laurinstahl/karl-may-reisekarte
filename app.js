@@ -1,68 +1,129 @@
-const places=[
-{id:'cairo',name:'Kairo',lat:30.0444,lng:31.2357,region:'Ägypten',note:'Geografischer Referenzpunkt für den Raum Ägypten.'},
-{id:'suez',name:'Suez',lat:29.9668,lng:32.5498,region:'Ägypten · Rotes Meer',note:'Orientierungsanker am nördlichen Ende des Roten Meeres.'},
-{id:'sinai',name:'Sinai',lat:29.5,lng:33.8,region:'Sinai-Halbinsel',note:'Großräumige Landschaftsreferenz; kein punktgenauer Schauplatz.'},
-{id:'aqaba',name:'Golf von Aqaba',lat:29.53,lng:34.95,region:'Rotes Meer',note:'Geografischer Referenzpunkt zur Orientierung im Gebiet.'},
-{id:'mecca',name:'Mekka',lat:21.3891,lng:39.8579,region:'Arabische Halbinsel',note:'Geografischer Referenzpunkt. Textbezug und Reiseabfolge werden separat verifiziert.'}
+const books=[
+ {id:1,title:'Durch die Wüste',region:'Ägypten · Sinai · Arabische Halbinsel',source:'Textabgleich offen'},
+ {id:2,title:'Durchs wilde Kurdistan',region:'Kurdistan · Nordmesopotamien',source:'Textabgleich offen'},
+ {id:3,title:'Von Bagdad nach Stambul',region:'Mesopotamien · Anatolien · Istanbul',source:'Textabgleich offen'},
+ {id:4,title:'In den Schluchten des Balkan',region:'Istanbul · Balkan',source:'Textabgleich offen'},
+ {id:5,title:'Durch das Land der Skipetaren',region:'Albanien · Westbalkan',source:'Textabgleich offen'},
+ {id:6,title:'Der Schut',region:'Westbalkan · Adriaraum',source:'Textabgleich offen'}
 ];
-let activeId=null,labelsVisible=true,progress=100;
-const mapNode=document.getElementById('map');
-const mapHealth=document.getElementById('mapHealth');
-let map=null,markers={},routeLayer=null,loadedTiles=0,failedTiles=0;
+const places=[
+ // Band 1 – vorhandene Arbeitsanker, keine bestätigte Figurenroute
+ {id:'1-cairo',book:1,name:'Kairo',lat:30.0444,lng:31.2357,region:'Ägypten',note:'Geografischer Orientierungsanker. Konkrete Szene und Kapitelposition noch nicht verifiziert.'},
+ {id:'1-suez',book:1,name:'Suez',lat:29.9668,lng:32.5498,region:'Ägypten · Rotes Meer',note:'Geografischer Orientierungsanker am nördlichen Ende des Roten Meeres; Textbezug offen.'},
+ {id:'1-sinai',book:1,name:'Sinai',lat:29.5,lng:33.8,region:'Sinai-Halbinsel',note:'Großräumige Landschaftsreferenz, kein punktgenauer Schauplatz.'},
+ {id:'1-aqaba',book:1,name:'Golf von Aqaba',lat:29.53,lng:34.95,region:'Rotes Meer',note:'Geografischer Referenzpunkt; konkrete Reiseabfolge noch zu prüfen.'},
+ {id:'1-mecca',book:1,name:'Mekka',lat:21.3891,lng:39.8579,region:'Arabische Halbinsel',note:'Orientierungsanker. Textbezug und Reiseabfolge ausdrücklich noch offen.'},
+ // Band 2 – räumliche Orientierung Kurdistan / Nordmesopotamien
+ {id:'2-diyarbakir',book:2,name:'Diyarbakır',lat:37.9144,lng:40.2306,region:'Südostanatolien',note:'Regionaler Orientierungsanker für den kurdischen Handlungsraum; genaue Station/Kapitel offen.'},
+ {id:'2-mardin',book:2,name:'Mardin',lat:37.3122,lng:40.7351,region:'Nordmesopotamien',note:'Geografischer Anker in der Region; keine verifizierte Szenenposition.'},
+ {id:'2-mosul',book:2,name:'Mosul',lat:36.34,lng:43.13,region:'Nordirak',note:'Orientierungsanker im weiteren Nordmesopotamien; Textabgleich offen.'},
+ {id:'2-kurdistan',book:2,name:'Kurdistan',lat:37.3,lng:43.0,region:'Historische Region',note:'Großräumige Regionsmarkierung; Grenzen historisch nicht eindeutig und keine exakte Route.'},
+ // Band 3 – Titelraum Bagdad bis Istanbul, dazwischen vorläufige Referenzorte
+ {id:'3-baghdad',book:3,name:'Bagdad',lat:33.3152,lng:44.3661,region:'Irak',note:'Im Buchtitel genannter Ausgangsraum; konkrete Szene und Kapitelposition werden noch belegt.'},
+ {id:'3-mosul',book:3,name:'Mosul',lat:36.34,lng:43.13,region:'Nordirak',note:'Geografischer Zwischenanker; Verlauf und genaue Textstelle offen.'},
+ {id:'3-aleppo',book:3,name:'Aleppo',lat:36.2021,lng:37.1343,region:'Syrien',note:'Orientierungsanker auf der weiteren Westverbindung; Textbezug nicht kapitelgenau geprüft.'},
+ {id:'3-istanbul',book:3,name:'Istanbul',lat:41.0082,lng:28.9784,region:'Türkei',note:'Im Buchtitel genannter Zielraum; genaue Ankunfts- und Szenenfolge offen.'},
+ // Band 4 – Balkanraum
+ {id:'4-istanbul',book:4,name:'Istanbul',lat:41.0082,lng:28.9784,region:'Türkei',note:'Geografischer Ausgangsanker für den Balkanraum; Kapitelzuordnung offen.'},
+ {id:'4-edirne',book:4,name:'Edirne',lat:41.6771,lng:26.5557,region:'Thrakien',note:'Regionaler Orientierungsanker; konkrete Station im Primärtext zu prüfen.'},
+ {id:'4-plovdiv',book:4,name:'Plowdiw',lat:42.1354,lng:24.7453,region:'Bulgarien',note:'Orientierungsanker im Balkan; keine bestätigte Szene oder Reihenfolge.'},
+ {id:'4-sofia',book:4,name:'Sofia',lat:42.6977,lng:23.3219,region:'Bulgarien',note:'Geografischer Referenzpunkt; Textabgleich offen.'},
+ // Band 5 – Albanien / Skipetaren
+ {id:'5-shkoder',book:5,name:'Shkodra',lat:42.0683,lng:19.5126,region:'Albanien',note:'Regionaler Orientierungsanker für den albanischen Handlungsraum; genaue Textstelle offen.'},
+ {id:'5-tirana',book:5,name:'Tirana',lat:41.3275,lng:19.8187,region:'Albanien',note:'Geografischer Referenzpunkt; nicht als belegter Handlungsschauplatz markiert.'},
+ {id:'5-durres',book:5,name:'Durrës',lat:41.3246,lng:19.4565,region:'Albanien · Adriaküste',note:'Küstenanker zur Orientierung; konkrete Station/Kapitel offen.'},
+ {id:'5-montenegro',book:5,name:'Montenegro',lat:42.7087,lng:19.3744,region:'Westbalkan',note:'Großräumiger Referenzanker; keine exakte Route.'},
+ // Band 6 – Balkan / Adriaraum
+ {id:'6-sarajevo',book:6,name:'Sarajevo',lat:43.8563,lng:18.4131,region:'Bosnien und Herzegowina',note:'Regionaler Orientierungsanker; Textbezug und Kapitelposition offen.'},
+ {id:'6-mostar',book:6,name:'Mostar',lat:43.3438,lng:17.8078,region:'Herzegowina',note:'Geografischer Referenzpunkt; nicht als belegte Szene ausgewiesen.'},
+ {id:'6-montenegro',book:6,name:'Montenegro',lat:42.7087,lng:19.3744,region:'Westbalkan',note:'Großräumiger Orientierungsanker für den Adriaraum; genaue Route offen.'},
+ {id:'6-shkoder',book:6,name:'Shkodra',lat:42.0683,lng:19.5126,region:'Albanien',note:'Geografischer Referenzpunkt; Textabgleich offen.'}
+];
+let selectedBook='all',activeId=null,labelsVisible=true,progress=100;
+const mapNode=document.getElementById('map'),mapHealth=document.getElementById('mapHealth');
+let map=null,markers={},routeLayers=[],loadedTiles=0,failedTiles=0;
 function health(message,error=false){if(!mapHealth)return;mapHealth.textContent=message;mapHealth.classList.toggle('is-error',error);}
+function visiblePlaces(){return selectedBook==='all'?places:places.filter(p=>String(p.book)===selectedBook);}
 function initMap(){
  if(!window.L){health('KARTE FEHLER · Leaflet konnte nicht geladen werden',true);return;}
- map=L.map(mapNode,{zoomControl:true,scrollWheelZoom:true,preferCanvas:true}).setView([27.2,36.2],5);
- L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
-  maxZoom:19,
-  attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a>',
-  crossOrigin:true
- }).on('tileload',()=>{loadedTiles++;updateHealth();}).on('tileerror',()=>{failedTiles++;updateHealth();}).addTo(map);
- routeLayer=L.polyline([],{color:'#b88945',weight:3,dashArray:'6 8',opacity:.75,interactive:false}).addTo(map);
+ map=L.map(mapNode,{zoomControl:true,scrollWheelZoom:true,preferCanvas:true}).setView([37.2,34.2],5);
+ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a>',crossOrigin:true})
+ .on('tileload',()=>{loadedTiles++;updateHealth();}).on('tileerror',()=>{failedTiles++;updateHealth();}).addTo(map);
  places.forEach((p,i)=>{
-  const icon=L.divIcon({className:'km-marker-wrap',html:'<div class="km-marker '+(i>0?'uncertain':'')+'"><span>'+(i+1)+'</span></div>',iconSize:[28,28],iconAnchor:[14,27],popupAnchor:[0,-25]});
-  const marker=L.marker([p.lat,p.lng],{icon,title:p.name,alt:p.name}).addTo(map);
-  marker.bindPopup('<div class="popup-title">'+p.name+'</div><span class="popup-tag">GEOGRAFISCHER ORTSANKER · OFFEN</span><div class="popup-copy">'+p.note+'</div>');
-  marker.on('click',()=>selectPlace(p.id,false));
-  marker.bindTooltip(p.name,{permanent:labelsVisible,direction:'right',offset:[8,-10],className:'km-tooltip'});
+  const icon=L.divIcon({className:'km-marker-wrap',html:'<div class="km-marker uncertain"><span>'+p.book+'</span></div>',iconSize:[28,28],iconAnchor:[14,27],popupAnchor:[0,-25]});
+  const marker=L.marker([p.lat,p.lng],{icon,title:p.name,alt:p.name});
+  marker.bindPopup('<div class="popup-title">'+p.name+'</div><span class="popup-tag">BAND '+String(p.book).padStart(2,'0')+' · ORIENTIERUNGSANKER</span><div class="popup-copy">'+p.note+'</div>');
+  marker.on('click',()=>selectPlace(p.id,false));marker.bindTooltip(p.name,{permanent:labelsVisible,direction:'right',offset:[8,-10],className:'km-tooltip'});
   markers[p.id]=marker;
  });
- drawRoute();
- map.whenReady(()=>{setTimeout(()=>{map.invalidateSize();updateHealth();fitPlaces();},150);});
+ drawRoute();renderMapLayers();
+ map.whenReady(()=>{setTimeout(()=>{map.invalidateSize();updateHealth();fitPlaces();},180);});
+}
+function renderMapLayers(){
+ if(!map)return;
+ Object.values(markers).forEach(m=>{if(map.hasLayer(m))map.removeLayer(m);});
+ routeLayers.forEach(l=>map.removeLayer(l));routeLayers=[];
+ const list=visiblePlaces();
+ list.forEach(p=>markers[p.id].addTo(map));
+ const bookIds=selectedBook==='all'?books.map(b=>b.id):[Number(selectedBook)];
+ bookIds.forEach(bookId=>{
+  const line=list.filter(p=>p.book===bookId).map(p=>[p.lat,p.lng]);
+  if(line.length>1)routeLayers.push(L.polyline(line,{color:'#b88945',weight:3,dashArray:'6 8',opacity:.68,interactive:false}).addTo(map));
+ });
+ updateHealth();
 }
 function updateHealth(){
- if(!map)return;
- const size=map.getSize();
+ if(!map)return;const size=map.getSize();
  if(size.x<2||size.y<2){health('KARTE FEHLER · Kartenfläche '+size.x+' × '+size.y+' px',true);return;}
- const count=Object.keys(markers).length;
+ const count=visiblePlaces().length;
  if(failedTiles>0&&loadedTiles===0)health('KARTE FEHLER · Kartendaten nicht erreichbar ('+failedTiles+' Kacheln)',true);
- else if(loadedTiles>0)health('KARTE GELADEN · '+loadedTiles+' Kacheln · '+count+' Marker'+(failedTiles?' · '+failedTiles+' fehlgeschlagen':''),failedTiles>loadedTiles);
- else health('KARTE LÄDT · '+count+' Marker · warte auf Kartenkacheln');
+ else if(loadedTiles>0)health('KARTE GELADEN · '+loadedTiles+' Kacheln · '+count+' Ortsanker',false);
+ else health('KARTE LÄDT · '+count+' Ortsanker · warte auf Kartenkacheln');
 }
 function drawRoute(){
- if(!routeLayer)return;
- const visible=places.slice(0,Math.max(1,Math.ceil(places.length*progress/100))).map(p=>[p.lat,p.lng]);
- routeLayer.setLatLngs(visible);
+ const list=visiblePlaces();
+ // Progress trims each book's own orientation line, never connects one book to another.
+ routeLayers.forEach(layer=>{if(map)map.removeLayer(layer);});routeLayers=[];
+ if(!map)return;
+ const ids=selectedBook==='all'?books.map(b=>b.id):[Number(selectedBook)];
+ ids.forEach(bookId=>{
+  const line=list.filter(p=>p.book===bookId);
+  const count=Math.max(1,Math.ceil(line.length*progress/100));
+  const coords=line.slice(0,count).map(p=>[p.lat,p.lng]);
+  if(coords.length>1)routeLayers.push(L.polyline(coords,{color:'#b88945',weight:3,dashArray:'6 8',opacity:.68,interactive:false}).addTo(map));
+ });
 }
 function fitPlaces(){
- if(!map)return;
- const bounds=L.latLngBounds(places.map(p=>[p.lat,p.lng]));
- map.fitBounds(bounds.pad(.16),{animate:false});
+ if(!map)return;const list=visiblePlaces();
+ if(list.length)map.fitBounds(L.latLngBounds(list.map(p=>[p.lat,p.lng])).pad(.16),{animate:false});
 }
 function renderList(){
- const container=document.getElementById('places');
- container.innerHTML=places.map((p,i)=>'<div class="place '+(p.id===activeId?'active':'')+'" data-id="'+p.id+'" data-review="true"><div class="place-index">'+String(i+1).padStart(2,'0')+'</div><div><div class="place-name">'+p.name+'</div><div class="place-meta">'+p.region+'<br>'+p.note+'</div></div><div class="place-state">OFFEN</div></div>').join('');
+ const list=visiblePlaces(),container=document.getElementById('places');
+ const filter=document.getElementById('chapter').value;
+ const filtered=filter==='review'?list:list;
+ container.innerHTML=filtered.map((p,i)=>'<div class="place '+(p.id===activeId?'active':'')+'" data-id="'+p.id+'"><div class="place-index">'+String(i+1).padStart(2,'0')+'</div><div><div class="place-name">'+p.name+'</div><div class="place-meta">Band '+p.book+' · '+p.region+'<br>'+p.note+'</div></div><div class="place-state">OFFEN</div></div>').join('');
  container.querySelectorAll('.place').forEach(el=>el.addEventListener('click',()=>selectPlace(el.dataset.id,true)));
- document.getElementById('stopCount').textContent=places.length+' ORTSANKER';
+ document.getElementById('stopCount').textContent=list.length+' ORTSANKER';
 }
 function selectPlace(id,pan=true){
  activeId=id;renderList();
- places.forEach(p=>{const marker=markers[p.id];if(!marker)return;const el=marker.getElement();const pin=el?.querySelector('.km-marker');if(pin)pin.classList.toggle('selected',p.id===id);});
+ places.forEach(p=>{const marker=markers[p.id],el=marker?.getElement(),pin=el?.querySelector('.km-marker');if(pin)pin.classList.toggle('selected',p.id===id);});
  const p=places.find(x=>x.id===id);
  if(p&&map&&pan){map.flyTo([p.lat,p.lng],Math.max(map.getZoom(),7),{duration:.5});markers[id].openPopup();}
 }
+function changeBook(value){
+ selectedBook=value;activeId=null;
+ const book=value==='all'?null:books.find(b=>b.id===Number(value));
+ document.getElementById('bookNumber').textContent=book?String(book.id).padStart(2,'0'):'00';
+ document.getElementById('bookTitle').textContent=book?book.title:'Gesamter Orientzyklus';
+ document.querySelector('.map-top .eyebrow').textContent='KARTE / '+(book?String(book.id).padStart(2,'0'):'00');
+ document.querySelector('.map-top strong').textContent=book?book.region:'Orient · alle sechs Bände';
+ document.getElementById('map').setAttribute('aria-label',book?'Karte zum Band '+book.id+': '+book.title:'Gesamtkartenansicht des Orientzyklus');
+ renderList();renderMapLayers();drawRoute();fitPlaces();
+}
+document.getElementById('bookSelect').addEventListener('change',e=>changeBook(e.target.value));
 document.getElementById('progress').addEventListener('input',e=>{progress=Number(e.target.value);document.getElementById('progressLabel').textContent=progress+'%';drawRoute();});
-document.getElementById('chapter').addEventListener('change',e=>{document.querySelectorAll('.place').forEach(el=>el.style.display=e.target.value==='review'?'':'');});
+document.getElementById('chapter').addEventListener('change',()=>renderList());
 document.getElementById('fit').addEventListener('click',()=>{activeId=null;renderList();fitPlaces();});
 document.getElementById('toggleLabels').addEventListener('click',e=>{
  labelsVisible=!labelsVisible;e.currentTarget.setAttribute('aria-pressed',String(labelsVisible));e.currentTarget.textContent=labelsVisible?'Ortsnamen':'Namen aus';
