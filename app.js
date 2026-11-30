@@ -177,8 +177,10 @@ function fitPlaces(){
 function renderList(){
  const list=visiblePlaces(),container=document.getElementById('places');
  const filter=document.getElementById('chapter').value;
- const filtered=filter==='review'?list.filter(p=>p.sourcePage||p.stationSource):list;
- container.innerHTML=filtered.map((p,i)=>'<div class="place '+(p.id===activeId?'active':'')+'" data-id="'+p.id+'"><div class="place-index">'+String(i+1).padStart(2,'0')+'</div><div><div class="place-name">'+p.name+(p.modernName?' · '+p.modernName:'')+'</div><div class="place-meta">Band '+p.book+' · '+p.region+'<br>'+p.note+(p.sourcePage?'<br>Textstelle: '+p.sourcePage:'')+'</div></div><div class="place-state">'+(p.sourcePage?'TEXT':p.stationSource?'REGISTER':'OFFEN')+'</div></div>').join('');
+ const query=document.getElementById('placeSearch').value.trim().toLocaleLowerCase('de');
+ const sourced=filter==='review'?list.filter(p=>p.sourcePage||p.stationSource):list;
+ const filtered=query?sourced.filter(p=>[p.name,p.modernName,p.region,p.note,...(p.aliases||[])].filter(Boolean).join(' ').toLocaleLowerCase('de').includes(query)):sourced;
+ container.innerHTML=filtered.map((p,i)=>'<div class="place '+(p.id===activeId?'active':'')+'" data-id="'+p.id+'"><div class="place-index">'+String(i+1).padStart(2,'0')+'</div><div><div class="place-name">'+p.name+(p.modernName?' · '+p.modernName:'')+'</div><div class="place-meta">Band '+p.book+' · '+p.region+'<br>'+p.note+(p.aliases&&p.aliases.length?'<br>Alias: '+p.aliases.join(', '):'')+(p.sourcePage?'<br>Textstelle: '+p.sourcePage:'')+'</div></div><div class="place-state">'+(p.sourcePage?'TEXT':p.stationSource?'REGISTER':'OFFEN')+'</div></div>').join('');
  container.querySelectorAll('.place').forEach(el=>el.addEventListener('click',()=>selectPlace(el.dataset.id,true)));
  document.getElementById('stopCount').textContent=filtered.length+' ORTSNAMEN';
 }
@@ -202,6 +204,7 @@ function changeBook(value){
 document.getElementById('bookSelect').addEventListener('change',e=>changeBook(e.target.value));
 document.getElementById('progress').addEventListener('input',e=>{progress=Number(e.target.value);document.getElementById('progressLabel').textContent=progress+'%';drawRoute();});
 document.getElementById('chapter').addEventListener('change',()=>renderList());
+document.getElementById('placeSearch').addEventListener('input',()=>renderList());
 document.getElementById('fit').addEventListener('click',()=>{activeId=null;renderList();fitPlaces();});
 document.getElementById('toggleLabels').addEventListener('click',e=>{
  labelsVisible=!labelsVisible;e.currentTarget.setAttribute('aria-pressed',String(labelsVisible));e.currentTarget.textContent=labelsVisible?'Ortsnamen':'Namen aus';
