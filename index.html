@@ -9,14 +9,20 @@
 <div class="shell">
 <aside class="sidebar">
 <header class="brand"><div class="brand-mark">KM</div><div><div class="eyebrow">LITERARISCHER ATLAS</div><h1>Karl May<br><span>Reiseatlas</span></h1></div></header>
-<div class="book-label"><span class="book-number" id="bookNumber">00</span><div class="book-label-title"><small>ORIENTZYKLUS · 6 BÄNDE</small><strong id="bookTitle">Gesamter Orientzyklus</strong></div><span class="tag">ATLAS</span></div>
-<div class="book-switch"><label for="bookSelect">Band auswählen</label><select id="bookSelect"><option value="all">Gesamter Orientzyklus</option><option value="1">01 · Durch die Wüste</option><option value="2">02 · Durchs wilde Kurdistan</option><option value="3">03 · Von Bagdad nach Stambul</option><option value="4">04 · In den Schluchten des Balkan</option><option value="5">05 · Durch das Land der Skipetaren</option><option value="6">06 · Der Schut</option></select><div id="bookContinuity" class="book-continuity">Bandgrenzen folgen der Buchausgabe von 1892; mehrere Erzählungen laufen über Bandgrenzen hinweg weiter.</div><div id="journeySummary" class="journey-summary" aria-live="polite">Erzählverbindungen: Band 1 → 2 · Band 3 → 4 · Band 4 → 5 → 6</div></div>
-<section class="intro"><p>Auf den Spuren von Kara Ben Nemsi – sechs Bände, ein zusammenhängender literarischer Reiseatlas.</p></section>
+<div class="book-label"><span class="book-number" id="bookNumber">00</span><div class="book-label-title"><small>KARL MAY · WERKÜBERGREIFEND</small><strong id="bookTitle">Gesamter Orientzyklus</strong></div><span class="tag">ATLAS</span></div>
+<div class="book-switch">
+<label>Werke auswählen · eine gemeinsame Heldenfigur</label>
+<div class="work-actions"><button type="button" id="selectAllWorks">Alle Werke</button><button type="button" id="clearWorks">Keine</button></div>
+<div id="workChecks" class="work-checks" aria-label="Karl-May-Werke auswählen"></div>
+<div id="selectedWorkSummary" class="selected-work-summary" aria-live="polite"></div>
+<div id="bookContinuity" class="book-continuity">Kara Ben Nemsi, Old Shatterhand und weitere Namen werden als Namen derselben Karl-May-Heldenfigur behandelt.</div>
+<div id="journeySummary" class="journey-summary" aria-live="polite">Alle Werkgruppen</div></div>
+<section class="intro"><p>Auf den Spuren von Karl Mays Ich-Helden – Werke und Namen zusammengeführt. Ortsdaten werden nach und nach textgenau ergänzt.</p></section>
 <div class="section-heading"><span>REISEVERLAUF</span><span id="stopCount">—</span></div>
 <div class="chapter-control"><label for="chapter">Ansicht</label><select id="chapter"><option value="all">Alle Registereinträge</option><option value="review">Nur Einträge mit Quellenhinweis</option></select><div class="range-row"><input id="progress" type="range" min="0" max="100" value="100"><span id="progressLabel">100%</span></div></div>
 <div class="legend"><span><i class="dot uncertain"></i>Ortsname / Lage teils offen</span><span>Quellenstatus je Eintrag</span></div><div class="place-search"><label for="placeSearch">Ortsregister durchsuchen</label><input id="placeSearch" type="search" placeholder="Originalname oder heutiger Name…"></div>
 <div id="places" class="places" aria-live="polite"></div>
-<footer><div class="status-line"><span class="status-dot"></span>Arbeitsstand · Quellenprüfung offen</div><p>Geografische Zuordnungen und Route werden schrittweise mit dem Text abgeglichen. Vorläufige Marker sind ausdrücklich gekennzeichnet.</p><a href="https://www.karl-may-gesellschaft.de/kmg/primlit/reise/orient/index.htm" target="_blank" rel="noopener">Primärtexte aller sechs Bände · Karl-May-Gesellschaft ↗</a></footer>
+<footer><div class="status-line"><span class="status-dot"></span>Arbeitsstand · Quellenprüfung offen</div><p>Geografische Zuordnungen und Route werden schrittweise mit dem Text abgeglichen. Vorläufige Marker sind ausdrücklich gekennzeichnet.</p><a href="https://www.karl-may-gesellschaft.de/kmg/primlit/reise/orient/index.htm" target="_blank" rel="noopener">Primärtexte · Karl-May-Gesellschaft ↗</a></footer>
 </aside>
 <main class="map-wrap"><div class="map-top"><div><div class="eyebrow">KARTE / 00</div><strong>Orient · alle sechs Bände</strong></div><div class="map-actions"><button id="fit" title="Alle Orte anzeigen">↗ <span>Route zeigen</span></button><button id="toggleLabels" aria-pressed="true">Ortsnamen</button></div><div id="map" role="region" aria-label="Interaktive Karte Ägypten, Sinai und Arabische Halbinsel"></div><div id="mapHealth" class="map-health" role="status" aria-live="polite">KARTE: Lade echte Karte…</div><div class="map-note"><span class="note-symbol">i</span><span>Band 6: grün gestrichelt = Verbindung aller georeferenzierten Ortsanker mit Textseitenhinweis, sortiert nach frühester angegebener Seite; nicht verortete Zwischenstationen bleiben als Marker ohne Liniensegment. Bandübergänge: 1→2 über Mosul–Scheik Adi–Amadijah; 3→4 treffen sich in Istanbul; 4→5 gestrichelte Brücke Menlik–Radowitsch; 5→6 treffen sich bei Skutari/Shkodër. Verbindungen sind geografische Arbeitslinien, keine kapitelgenau geprüfte Route. Ortsnamen bleiben in der Romanform erhalten.</span></div><div class="map-credit">Kartendaten © OpenStreetMap-Mitwirkende</div></main>
 </div>
@@ -32,7 +38,7 @@
   loadScript(urls[index],function(err){
    if(err||!window.L){loadLeaflet(urls,index+1);return;}
    report('Leaflet geladen – starte Atlas…',false);
-   loadScript('app.js?v=map-route1-objectfix-20261130-1830',function(appErr){
+   loadScript('app.js?v=workfilters-karlhero-20261130-1',function(appErr){
     if(appErr)report('Atlas-Script konnte nicht geladen werden: '+appErr.message);
     else setTimeout(function(){if(status&&status.textContent.indexOf('Atlas…')!==-1)report('Atlas-Initialisierung blieb hängen.');},4000);
    });
