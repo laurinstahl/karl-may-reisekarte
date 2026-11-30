@@ -194,3 +194,14 @@ html,body{min-height:100%;}
 
 .journey-summary{font:500 10px/1.45 'DM Mono',monospace;color:#566b5d;border-bottom:1px solid var(--line);padding:0 0 9px;margin:-3px 0 8px}
 @media(max-width:760px){.journey-summary{font-size:10px;padding-bottom:7px;margin-bottom:6px}}
+
+/* Werkübergreifende Auswahl: Karl-May-Heldenfigur */
+.work-actions{display:flex;gap:7px;margin:0 0 8px}
+.work-actions button{flex:1;background:#f5f2eb;border:1px solid var(--line);padding:8px 10px;color:var(--green);font:500 10px 'DM Mono',monospace;cursor:pointer}
+.work-actions button:hover{border-color:var(--green)}
+.work-checks{display:flex;flex-direction:column;gap:8px;max-height:210px;overflow:auto;border:1px solid var(--line);background:#fffdf8;padding:9px;margin-bottom:8px;scrollbar-width:thin}
+.work-group-title{font:500 9px 'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#9a753d;padding:3px 0 5px;border-bottom:1px solid #e9e6de;margin-bottom:5px}
+.work-option{display:flex;align-items:flex-start;gap:7px;padding:4px 1px;font-size:11px;line-height:1.35;cursor:pointer}
+.work-option input{margin:2px 0 0;accent-color:var(--green);flex-shrink:0}
+.selected-work-summary{font:500 10px/1.45 'DM Mono',monospace;color:#566b5d;margin:0 0 8px}
+@media(max-width:760px){.work-checks{max-height:240px}.work-option{font-size:12px;padding:5px 1px}}
