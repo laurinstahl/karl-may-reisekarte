@@ -61,7 +61,9 @@ const places=[
  {id:'6-pacha',book:6,name:'Pacha',region:'Albanien · Lage offen',note:'Textname; mögliche Gleichsetzung mit Puka ist in der Forschung nicht sicher.',sourcePage:'Hausschatz-Fassung, S. 317'},
  {id:'6-spassa',book:6,name:'Spassa',region:'Albanien · Lage offen',note:'Textgenannter Ort; keine sichere moderne Entsprechung.',sourcePage:'Hausschatz-Fassung, S. 317'},
  {id:'6-joska',book:6,name:'Joska',region:'Westbalkan · Lage offen',note:'Im Text genannter Tal-/Flussname; nicht präzise georeferenziert.',sourcePage:'Hausschatz-Fassung, S. 317'},
- {id:'6-karanirwan-khan',book:6,name:'Karanirwan-Khan',region:'Fiktiver/unsicherer Schauplatz',note:'Textgenannter Khan; kein bestätigter heutiger Ort, daher ohne Koordinate.',sourcePage:'Hausschatz-Fassung, S. 202'}
+ {id:'6-karanirwan-khan',book:6,name:'Karanirwan-Khan',region:'Fiktiver/unsicherer Schauplatz',note:'Textgenannter Khan; kein bestätigter heutiger Ort, daher ohne Koordinate.',sourcePage:'Hausschatz-Fassung, S. 202'},
+ {id:'6-saloniki',book:6,name:'Saloniki',modernName:'Thessaloniki',lat:40.6401,lng:22.9444,region:'Griechenland',note:'Im Text als Weiterreise per Schiff genannt.',sourcePage:'Hausschatz-Fassung, S. 334'},
+ {id:'6-uskub',book:6,name:'Uskub',modernName:'Skopje',lat:41.9981,lng:21.4254,region:'Nordmazedonien',note:'Im Text als Weiterreise per Bahn genannt.',sourcePage:'Hausschatz-Fassung, S. 334'}
 ];
 // Stationenlisten nach Band; Sekundärregister zur Volltextprüfung, Originalschreibweise erhalten.
 const stationNames={
