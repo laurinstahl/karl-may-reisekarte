@@ -77,7 +77,7 @@ function initMap(){
   if(!Number.isFinite(p.lat)||!Number.isFinite(p.lng))return;
   const icon=L.divIcon({className:'km-marker-wrap',html:'<div class="km-marker uncertain"><span>'+p.book+'</span></div>',iconSize:[28,28],iconAnchor:[14,27],popupAnchor:[0,-25]});
   const marker=L.marker([p.lat,p.lng],{icon,title:p.name,alt:p.name});
-  marker.bindPopup('<div class="popup-title">'+p.name+'</div><span class="popup-tag">BAND '+String(p.book).padStart(2,'0')+' · ORIENTIERUNGSANKER</span><div class="popup-copy">'+p.note+'</div>');
+  marker.bindPopup('<div class="popup-title">'+p.name+(p.modernName?' · '+p.modernName:'')+'</div><span class="popup-tag">BAND '+String(p.book).padStart(2,'0')+' · TEXTORT</span><div class="popup-copy">'+p.note+(p.sourcePage?'<br>Textstelle: '+p.sourcePage:'')+'</div>');
   marker.on('click',()=>selectPlace(p.id,false));marker.bindTooltip(p.name,{permanent:labelsVisible,direction:'right',offset:[8,-10],className:'km-tooltip'});
   markers[p.id]=marker;
  });
@@ -125,10 +125,10 @@ function fitPlaces(){
 function renderList(){
  const list=visiblePlaces(),container=document.getElementById('places');
  const filter=document.getElementById('chapter').value;
- const filtered=filter==='review'?list:list;
+ const filtered=filter==='review'?list.filter(p=>p.sourcePage):list;
  container.innerHTML=filtered.map((p,i)=>'<div class="place '+(p.id===activeId?'active':'')+'" data-id="'+p.id+'"><div class="place-index">'+String(i+1).padStart(2,'0')+'</div><div><div class="place-name">'+p.name+(p.modernName?' · '+p.modernName:'')+'</div><div class="place-meta">Band '+p.book+' · '+p.region+'<br>'+p.note+(p.sourcePage?'<br>Textstelle: '+p.sourcePage:'')+'</div></div><div class="place-state">OFFEN</div></div>').join('');
  container.querySelectorAll('.place').forEach(el=>el.addEventListener('click',()=>selectPlace(el.dataset.id,true)));
- document.getElementById('stopCount').textContent=list.length+' ORTSANKER';
+ document.getElementById('stopCount').textContent=filtered.length+' ORTSNAMEN';
 }
 function selectPlace(id,pan=true){
  activeId=id;renderList();
