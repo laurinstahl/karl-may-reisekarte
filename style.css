@@ -190,3 +190,7 @@ html,body{min-height:100%;}
  .map-wrap{height:40dvh!important;min-height:270px!important}
  #map{height:calc(40dvh - 65px)!important;min-height:205px!important}
 }
+
+
+.journey-summary{font:500 10px/1.45 'DM Mono',monospace;color:#566b5d;border-bottom:1px solid var(--line);padding:0 0 9px;margin:-3px 0 8px}
+@media(max-width:760px){.journey-summary{font-size:10px;padding-bottom:7px;margin-bottom:6px}}
