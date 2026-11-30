@@ -174,7 +174,7 @@ function drawRoute(){
    2:['2-diyarbakir','2-mardin','2-mosul','2-kurdistan'],
    3:['3-baghdad','3-mosul','3-aleppo','3-istanbul'],
    4:['4-istanbul','4-edirne','4-plovdiv','4-sofia','route-station-4-16'],
-   5:['5-shkoder','5-tirana','5-durres','5-montenegro']
+   5:['route-station-5-0','5-shkoder','5-tirana','5-durres','5-montenegro']
   };
   const sequence=(routeStopIds[bookId]||[]).map(id=>places.find(p=>p.id===id)).filter(Boolean);
   const total=sequence.length,shown=Math.max(1,Math.ceil(total*progress/100));
@@ -190,6 +190,14 @@ function drawRoute(){
   const shown=Math.max(1,Math.ceil(continuation.length*progress/100));
   const coords=continuation.slice(0,shown).map(p=>[p.lat,p.lng]);
   if(coords.length>1)routeLayers.push(L.polyline(coords,{color:'#b88945',weight:4,dashArray:'5 6',opacity:.95,interactive:false}).addTo(map));
+ }
+ // Volume-to-volume continuity bridges:
+ // 3→4 meets at Istanbul; 5→6 meets at Shkodër/Skutari (same mapped city).
+ // 4→5 continues from Menlik to Radowitsch. This connector is provisional.
+ if(selectedBook==='all'||selectedBook==='4'||selectedBook==='5'){
+  const bridgeIds=['route-station-4-16','route-station-5-0'];
+  const bridge=bridgeIds.map(id=>places.find(p=>p.id===id)).filter(p=>p&&Number.isFinite(p.lat)&&Number.isFinite(p.lng));
+  if(bridge.length===2)routeLayers.push(L.polyline(bridge.map(p=>[p.lat,p.lng]),{color:'#b88945',weight:4,dashArray:'5 6',opacity:.95,interactive:false}).addTo(map));
  }
 }
 function fitPlaces(){
