@@ -98,7 +98,7 @@ const knownCoordinates={
  'Tripoli':[34.4367,35.8497],'Beirut':[33.8938,35.5018],'Stambul':[41.0082,28.9784],
  'Adrianopel':[41.6771,26.5557],'Tschatalsche':[41.14,28.46],'Wisa':[41.57,27.77],
  'Kirkilissar':[41.735,27.225],'Kalkandelen':[42.006,20.971],'Radowitsch':[41.638,22.464],'Menlik':[41.52,23.39],
- 'Rugova':[42.67,20.25],'Skutari':[42.0683,19.5126],'Antivari':[42.093,19.1]
+ 'Rugova':[42.67,20.25],'Skutari':[42.0683,19.5126],'Antivari':[42.093,19.1],'Saloniki':[40.6401,22.9444],'Uskub':[41.9981,21.4254]
 };
 const stationRecords=Object.entries(stationNames).flatMap(([book,names])=>names.split('|').map((name,order)=>{
  const coord=knownCoordinates[name];
