@@ -165,7 +165,7 @@ function drawRoute(){
    const a=places.find(p=>p.id==='6-skutari'),b=places.find(p=>p.id==='6-antivari');
    if(a&&b&&Number.isFinite(a.lat)&&Number.isFinite(b.lat))
     routeLayers.push(L.polyline([[a.lat,a.lng],[b.lat,b.lng]],{color:'#b88945',weight:4,opacity:.95,interactive:false}).addTo(map));
-   continue;
+   return; // skip remaining volume logic for this book inside forEach
   }
   // Other volumes retain the secondary station index, clearly provisional
   // until each segment is verified against the primary text.
