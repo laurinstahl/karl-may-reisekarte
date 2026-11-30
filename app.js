@@ -6,6 +6,7 @@ const books=[
  {id:5,title:'Durch das Land der Skipetaren',region:'Albanien · Westbalkan',source:'Textabgleich offen',continuity:'Die Skipetaren-Erzählung geht aus Band 4 hervor und setzt sich in Band 6 fort.'},
  {id:6,title:'Der Schut',region:'Westbalkan · Adriaraum',source:'Textabgleich offen',continuity:'Der Schut schließt die Skipetaren-Erzählung ab. Der Anhang über Rihs Tod ist laut Karl-May-Gesellschaft nur lose mit der Haupterzählung verbunden.'}
 ];
+const works=[{"id":1,"title":"Durch die Wüste","group":"Orientzyklus · Band"},{"id":2,"title":"Durchs wilde Kurdistan","group":"Orientzyklus · Band"},{"id":3,"title":"Von Bagdad nach Stambul","group":"Orientzyklus · Band"},{"id":4,"title":"In den Schluchten des Balkan","group":"Orientzyklus · Band"},{"id":5,"title":"Durch das Land der Skipetaren","group":"Orientzyklus · Band"},{"id":6,"title":"Der Schut","group":"Orientzyklus · Band"},{"id":7,"title":"Im Lande des Mahdi I","group":"Mahdi-Romane"},{"id":8,"title":"Im Lande des Mahdi II","group":"Mahdi-Romane"},{"id":9,"title":"Im Lande des Mahdi III","group":"Mahdi-Romane"},{"id":10,"title":"Satan und Ischariot II","group":"Satan und Ischariot"},{"id":11,"title":"Im Reiche des silbernen Löwen I","group":"Silberner Löwe"},{"id":12,"title":"Im Reiche des silbernen Löwen II","group":"Silberner Löwe"},{"id":13,"title":"Im Reiche des silbernen Löwen III","group":"Silberner Löwe"},{"id":14,"title":"Im Reiche des silbernen Löwen IV","group":"Silberner Löwe"},{"id":15,"title":"Am Jenseits","group":"Spätwerk"},{"id":16,"title":"Ardistan und Dschinnistan I","group":"Spätwerk"},{"id":17,"title":"Ardistan und Dschinnistan II","group":"Spätwerk"},{"id":18,"title":"Eine Ghasuah","group":"Erzählungen"},{"id":19,"title":"Nûr es Semâ – Himmelslicht","group":"Erzählungen"},{"id":20,"title":"Christi Blut und Gerechtigkeit","group":"Erzählungen"},{"id":21,"title":"Er Raml el Helahk","group":"Erzählungen"},{"id":22,"title":"Blutrache","group":"Erzählungen"},{"id":23,"title":"Bei den Aussätzigen","group":"Erzählungen"},{"id":24,"title":"Der Kutb","group":"Erzählungen"},{"id":25,"title":"Der Kys-Kaptschiji","group":"Erzählungen"},{"id":26,"title":"Maria oder Fatima","group":"Erzählungen"},{"id":27,"title":"Die „Umm ed Dschamahl“","group":"Erzählungen"},{"id":28,"title":"Abdahn Effendi","group":"Erzählungen"},{"id":29,"title":"Merhameh","group":"Erzählungen"},{"id":30,"title":"Eine Befreiung","group":"Erzählungen"}];
 const places=[
  // Band 1 – vorhandene Arbeitsanker, keine bestätigte Figurenroute
  {id:'1-cairo',book:1,name:'Kairo',lat:30.0444,lng:31.2357,region:'Ägypten',note:'Geografischer Orientierungsanker. Konkrete Szene und Kapitelposition noch nicht verifiziert.'},
@@ -111,11 +112,11 @@ const stationRecords=Object.entries(stationNames).flatMap(([book,names])=>names.
 stationRecords.forEach(p=>{
  if(!places.some(x=>x.book===p.book&&x.name.toLocaleLowerCase('de')===p.name.toLocaleLowerCase('de')))places.push(p);
 });
-let selectedBook='all',activeId=null,labelsVisible=true,progress=100;
+let selectedWorks=new Set(works.map(w=>w.id)),activeId=null,labelsVisible=true,progress=100;
 const mapNode=document.getElementById('map'),mapHealth=document.getElementById('mapHealth');
 let map=null,markers={},routeLayers=[],loadedTiles=0,failedTiles=0;
 function health(message,error=false){if(!mapHealth)return;mapHealth.textContent=message;mapHealth.classList.toggle('is-error',error);}
-function visiblePlaces(){return selectedBook==='all'?places:places.filter(p=>String(p.book)===selectedBook);}
+function visiblePlaces(){return places.filter(p=>selectedWorks.has(p.book));}
 function initMap(){
  if(!window.L){health('KARTE FEHLER · Leaflet konnte nicht geladen werden',true);return;}
  map=L.map(mapNode,{zoomControl:true,scrollWheelZoom:true,preferCanvas:true}).setView([37.2,34.2],5);
@@ -151,7 +152,7 @@ function updateHealth(){
 function drawRoute(){
  routeLayers.forEach(layer=>{if(map)map.removeLayer(layer);});routeLayers=[];
  if(!map)return;
- const ids=selectedBook==='all'?books.map(b=>b.id):[Number(selectedBook)];
+ const ids=books.filter(b=>selectedWorks.has(b.id)).map(b=>b.id);
  ids.forEach(bookId=>{
   if(bookId===6){
    // Band 6: connect every mapped place that has a primary-text page reference,
@@ -185,7 +186,7 @@ function drawRoute(){
  // Band 1 -> Band 2 continuity in the Mosul / Sheikh Adi / Amadijah area.
  // These are the mapped textual station markers; intermediate places without
  // secure coordinates are omitted, so this is a provisional dashed connection.
- if(selectedBook==='all'||selectedBook==='1'||selectedBook==='2'){
+ if(selectedWorks.has(1)||selectedWorks.has(2)){
   const continuationIds=['route-station-1-26','route-station-1-28','route-station-2-5','2-kurdistan'];
   const continuation=continuationIds.map(id=>places.find(p=>p.id===id)).filter(p=>p&&Number.isFinite(p.lat)&&Number.isFinite(p.lng));
   const shown=Math.max(1,Math.ceil(continuation.length*progress/100));
@@ -195,7 +196,7 @@ function drawRoute(){
  // Volume-to-volume continuity bridges:
  // 3→4 meets at Istanbul; 5→6 meets at Shkodër/Skutari (same mapped city).
  // 4→5 continues from Menlik to Radowitsch. This connector is provisional.
- if(selectedBook==='all'||selectedBook==='4'||selectedBook==='5'){
+ if(selectedWorks.has(4)||selectedWorks.has(5)){
   const bridgeIds=['route-station-4-16','route-station-5-0'];
   const bridge=bridgeIds.map(id=>places.find(p=>p.id===id)).filter(p=>p&&Number.isFinite(p.lat)&&Number.isFinite(p.lng));
   if(bridge.length===2)routeLayers.push(L.polyline(bridge.map(p=>[p.lat,p.lng]),{color:'#b88945',weight:4,dashArray:'5 6',opacity:.95,interactive:false}).addTo(map));
@@ -221,30 +222,37 @@ function selectPlace(id,pan=true){
  const p=places.find(x=>x.id===id);
  if(p&&map&&pan&&Number.isFinite(p.lat)&&Number.isFinite(p.lng)&&markers[id]){map.flyTo([p.lat,p.lng],Math.max(map.getZoom(),7),{duration:.5});markers[id].openPopup();}
 }
-function changeBook(value){
- selectedBook=value;activeId=null;
- const book=value==='all'?null:books.find(b=>b.id===Number(value));
- document.getElementById('bookContinuity').textContent=book?book.continuity:'Der Orientzyklus ist keine Folge von sechs voneinander getrennten Reisen: mehrere Erzählstränge setzen sich über Buchgrenzen hinweg fort. Die Textausgabe von 1892 teilt fortlaufende Erzählungen auf mehrere Bände auf.'
- const journey=document.getElementById('journeySummary');
- if(journey){
-  const links={
-   '1':'Band 1 → 2: „Giölgeda padishanün“ setzt sich in Band 2 fort.',
-   '2':'Band 1 → 2: „Giölgeda padishanün“ endet in Band 2; danach beginnt „Reise-Abenteuer in Kurdistan“.',
-   '3':'Band 3 → 4: „Der letzte Ritt“ läuft in Band 4 weiter.',
-   '4':'Band 3 → 4: „Der letzte Ritt“; Band 4 beginnt außerdem bereits „Durch das Land der Skipetaren“.',
-   '5':'Band 4 → 5 → 6: „Durch das Land der Skipetaren“ setzt sich über beide Bandgrenzen hinweg fort.',
-   '6':'Band 4 → 5 → 6: Abschluss der Skipetaren-Erzählung. Der Rih-Anhang ist ein später ergänzter, nur lose verbundener Text.'
-  };
-  journey.textContent=book?links[String(book.id)]:'Erzählverbindungen: Band 1 → 2 · Band 3 → 4 · Band 4 → 5 → 6';
- }
- document.getElementById('bookNumber').textContent=book?String(book.id).padStart(2,'0'):'00';
- document.getElementById('bookTitle').textContent=book?book.title:'Gesamter Orientzyklus';
- document.querySelector('.map-top .eyebrow').textContent='KARTE / '+(book?String(book.id).padStart(2,'0'):'00');
- document.querySelector('.map-top strong').textContent=book?book.region:'Orient · alle sechs Bände';
- document.getElementById('map').setAttribute('aria-label',book?'Karte zum Band '+book.id+': '+book.title:'Gesamtkartenansicht des Orientzyklus');
- renderList();renderMapLayers();drawRoute();fitPlaces();
+function renderWorkControls(){
+ const host=document.getElementById('workChecks');
+ if(!host)return;
+ const groups=[...new Set(works.map(w=>w.group))];
+ host.innerHTML=groups.map(group=>{
+  const items=works.filter(w=>w.group===group);
+  return '<div class="work-group"><div class="work-group-title">'+group+'</div>'+items.map(w=>'<label class="work-option"><input type="checkbox" data-work-id="'+w.id+'" '+(selectedWorks.has(w.id)?'checked':'')+'><span>'+w.title+'</span></label>').join('')+'</div>';
+ }).join('');
+ const all=selectedWorks.size===works.length;
+ document.getElementById('selectAllWorks').textContent=all?'Alle ausgewählt':'Alle Werke';
+ document.getElementById('selectedWorkSummary').textContent=selectedWorks.size+' von '+works.length+' Werken ausgewählt · '+visiblePlaces().length+' Ortsanker derzeit erfasst. Für die übrigen Werke sind Stationen noch nicht eingetragen.';
+ const label=all?'Alle Werke der Karl-May-Hauptfigur':selectedWorks.size+' ausgewählte Werke';
+ document.getElementById('bookNumber').textContent=all?'ALL':String(selectedWorks.size).padStart(2,'0');
+ document.getElementById('bookTitle').textContent=label;
+ document.querySelector('.map-top .eyebrow').textContent='KARTE / '+(all?'ALLE':'AUSWAHL');
+ document.querySelector('.map-top strong').textContent=label;
+ document.getElementById('map').setAttribute('aria-label','Karte der ausgewählten Karl-May-Werke');
+ document.getElementById('bookContinuity').textContent='Kara Ben Nemsi, Old Shatterhand und weitere Namen werden hier als Namen derselben Karl-May-Heldenfigur behandelt. Werkfilter steuern gemeinsam die sichtbaren Stationen.';
+ document.getElementById('journeySummary').textContent='Orientzyklus · Mahdi-Romane · Silberner Löwe · Spätwerk · Erzählungen';
 }
-document.getElementById('bookSelect').addEventListener('change',e=>changeBook(e.target.value));
+function changeWorks(){
+ activeId=null;
+ renderWorkControls();
+ renderList();
+ renderMapLayers();
+ drawRoute();
+ fitPlaces();
+}
+document.getElementById('workChecks').addEventListener('change',e=>{const box=e.target.closest('input[data-work-id]');if(!box)return;const id=Number(box.dataset.workId);if(box.checked)selectedWorks.add(id);else selectedWorks.delete(id);changeWorks();});
+document.getElementById('selectAllWorks').addEventListener('click',()=>{selectedWorks=new Set(works.map(w=>w.id));changeWorks();});
+document.getElementById('clearWorks').addEventListener('click',()=>{selectedWorks.clear();changeWorks();});
 document.getElementById('progress').addEventListener('input',e=>{progress=Number(e.target.value);document.getElementById('progressLabel').textContent=progress+'%';drawRoute();});
 document.getElementById('chapter').addEventListener('change',()=>renderList());
 document.getElementById('placeSearch').addEventListener('input',()=>renderList());
@@ -253,5 +261,5 @@ document.getElementById('toggleLabels').addEventListener('click',e=>{
  labelsVisible=!labelsVisible;e.currentTarget.setAttribute('aria-pressed',String(labelsVisible));e.currentTarget.textContent=labelsVisible?'Ortsnamen':'Namen aus';
  Object.values(markers).forEach(marker=>{if(labelsVisible)marker.openTooltip();else marker.closeTooltip();});
 });
-initMap();renderList();
+initMap();renderWorkControls();renderList();
 window.addEventListener('resize',()=>{if(map){map.invalidateSize();updateHealth();}});
