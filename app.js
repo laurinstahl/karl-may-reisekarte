@@ -154,17 +154,18 @@ function drawRoute(){
  const ids=selectedBook==='all'?books.map(b=>b.id):[Number(selectedBook)];
  ids.forEach(bookId=>{
   if(bookId===6){
-   // Narrative sequence of Der Schut. Several intermediate names (Glogovik,
-   // Kolutschin, Pacha, Newera-Khan, Gori, Skala) are textually named but
-   // not securely georeferenced, so the route line only joins mapped anchors.
-   const routeStops=['6-treska-konak','6-glogovik','6-kolutschin','6-rugova','6-newera-khan','6-pacha','6-gori','6-skala','6-skutari','6-antivari'];
-   const mapped=routeStops.map(id=>places.find(p=>p.id===id)).filter(Boolean);
+   // Band 6: connect every mapped place that has a primary-text page reference,
+   // in the order of its earliest cited page. Places without reliable coordinates
+   // remain visible as markers but are omitted from the line.
+   const mapped=places.filter(p=>p.book===6&&Number.isFinite(p.lat)&&Number.isFinite(p.lng)&&p.sourcePage);
+   const pageNumber=p=>{
+    const match=String(p.sourcePage).match(/S\\.\\s*(\\d+)/);
+    return match?Number(match[1]):Number.MAX_SAFE_INTEGER;
+   };
+   mapped.sort((a,b)=>pageNumber(a)-pageNumber(b));
    const count=Math.max(1,Math.ceil(mapped.length*progress/100));
-   const coords=mapped.slice(0,count).filter(p=>Number.isFinite(p.lat)&&Number.isFinite(p.lng)).map(p=>[p.lat,p.lng]);
+   const coords=mapped.slice(0,count).map(p=>[p.lat,p.lng]);
    if(coords.length>1)routeLayers.push(L.polyline(coords,{color:'#3f5c4d',weight:4,dashArray:'7 7',opacity:.9,interactive:false}).addTo(map));
-   const a=places.find(p=>p.id==='6-skutari'),b=places.find(p=>p.id==='6-antivari');
-   if(a&&b&&Number.isFinite(a.lat)&&Number.isFinite(b.lat))
-    routeLayers.push(L.polyline([[a.lat,a.lng],[b.lat,b.lng]],{color:'#b88945',weight:4,opacity:.95,interactive:false}).addTo(map));
    return; // skip remaining volume logic for this book inside forEach
   }
   // Use the georeferenced book-specific anchor stops as a visible provisional route.
