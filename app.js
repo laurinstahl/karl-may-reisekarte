@@ -88,13 +88,8 @@ function renderMapLayers(){
  if(!map)return;
  Object.values(markers).forEach(m=>{if(map.hasLayer(m))map.removeLayer(m);});
  routeLayers.forEach(l=>map.removeLayer(l));routeLayers=[];
- const list=visiblePlaces().filter(p=>markers[p.id]);
- list.forEach(p=>markers[p.id].addTo(map));
- const bookIds=selectedBook==='all'?books.map(b=>b.id):[Number(selectedBook)];
- bookIds.forEach(bookId=>{
-  const line=list.filter(p=>p.book===bookId&&Number.isFinite(p.lat)&&Number.isFinite(p.lng)).map(p=>[p.lat,p.lng]);
-  if(line.length>1)routeLayers.push(L.polyline(line,{color:'#b88945',weight:3,dashArray:'6 8',opacity:.68,interactive:false}).addTo(map));
- });
+ visiblePlaces().filter(p=>markers[p.id]).forEach(p=>markers[p.id].addTo(map));
+ drawRoute();
  updateHealth();
 }
 function updateHealth(){
@@ -106,16 +101,21 @@ function updateHealth(){
  else health('KARTE LÄDT · '+count+' Ortsanker · warte auf Kartenkacheln');
 }
 function drawRoute(){
- const list=visiblePlaces();
- // Progress trims each book's own orientation line, never connects one book to another.
  routeLayers.forEach(layer=>{if(map)map.removeLayer(layer);});routeLayers=[];
  if(!map)return;
- const ids=selectedBook==='all'?books.map(b=>b.id):[Number(selectedBook)];
- ids.forEach(bookId=>{
-  const line=list.filter(p=>p.book===bookId&&Number.isFinite(p.lat)&&Number.isFinite(p.lng));
-  const count=Math.max(1,Math.ceil(line.length*progress/100));
-  const coords=line.slice(0,count).map(p=>[p.lat,p.lng]);
-  if(coords.length>1)routeLayers.push(L.polyline(coords,{color:'#b88945',weight:3,dashArray:'6 8',opacity:.68,interactive:false}).addTo(map));
+ // Only draw route legs explicitly verified against the text; no connecting guesses between unrelated markers.
+ const legs=[
+  {book:6,from:'6-skutari',to:'6-antivari',kind:'Landweg'},
+  {book:6,from:'6-antivari',to:'6-saloniki',kind:'Schiff'},
+  {book:6,from:'6-saloniki',to:'6-uskub',kind:'Bahn'}
+ ];
+ const allowed=selectedBook==='all'||selectedBook==='6';
+ if(!allowed)return;
+ const count=Math.ceil(legs.length*progress/100);
+ legs.slice(0,count).forEach(leg=>{
+  const a=places.find(p=>p.id===leg.from),b=places.find(p=>p.id===leg.to);
+  if(!a||!b||!Number.isFinite(a.lat)||!Number.isFinite(b.lat))return;
+  routeLayers.push(L.polyline([[a.lat,a.lng],[b.lat,b.lng]],{color:'#b88945',weight:3,dashArray:'6 8',opacity:.8,interactive:false}).addTo(map));
  });
 }
 function fitPlaces(){
@@ -126,7 +126,7 @@ function renderList(){
  const list=visiblePlaces(),container=document.getElementById('places');
  const filter=document.getElementById('chapter').value;
  const filtered=filter==='review'?list:list;
- container.innerHTML=filtered.map((p,i)=>'<div class="place '+(p.id===activeId?'active':'')+'" data-id="'+p.id+'"><div class="place-index">'+String(i+1).padStart(2,'0')+'</div><div><div class="place-name">'+p.name+'</div><div class="place-meta">Band '+p.book+' · '+p.region+'<br>'+p.note+'</div></div><div class="place-state">OFFEN</div></div>').join('');
+ container.innerHTML=filtered.map((p,i)=>'<div class="place '+(p.id===activeId?'active':'')+'" data-id="'+p.id+'"><div class="place-index">'+String(i+1).padStart(2,'0')+'</div><div><div class="place-name">'+p.name+(p.modernName?' · '+p.modernName:'')+'</div><div class="place-meta">Band '+p.book+' · '+p.region+'<br>'+p.note+(p.sourcePage?'<br>Textstelle: '+p.sourcePage:'')+'</div></div><div class="place-state">OFFEN</div></div>').join('');
  container.querySelectorAll('.place').forEach(el=>el.addEventListener('click',()=>selectPlace(el.dataset.id,true)));
  document.getElementById('stopCount').textContent=list.length+' ORTSANKER';
 }
@@ -134,7 +134,7 @@ function selectPlace(id,pan=true){
  activeId=id;renderList();
  places.forEach(p=>{const marker=markers[p.id],el=marker?.getElement(),pin=el?.querySelector('.km-marker');if(pin)pin.classList.toggle('selected',p.id===id);});
  const p=places.find(x=>x.id===id);
- if(p&&map&&pan){map.flyTo([p.lat,p.lng],Math.max(map.getZoom(),7),{duration:.5});markers[id].openPopup();}
+ if(p&&map&&pan&&Number.isFinite(p.lat)&&Number.isFinite(p.lng)&&markers[id]){map.flyTo([p.lat,p.lng],Math.max(map.getZoom(),7),{duration:.5});markers[id].openPopup();}
 }
 function changeBook(value){
  selectedBook=value;activeId=null;
