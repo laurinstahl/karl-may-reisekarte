@@ -63,6 +63,37 @@ const places=[
  {id:'6-joska',book:6,name:'Joska',region:'Westbalkan · Lage offen',note:'Im Text genannter Tal-/Flussname; nicht präzise georeferenziert.',sourcePage:'Hausschatz-Fassung, S. 317'},
  {id:'6-karanirwan-khan',book:6,name:'Karanirwan-Khan',region:'Fiktiver/unsicherer Schauplatz',note:'Textgenannter Khan; kein bestätigter heutiger Ort, daher ohne Koordinate.',sourcePage:'Hausschatz-Fassung, S. 202'}
 ];
+// Stationenlisten nach Band; Sekundärregister zur Volltextprüfung, Originalschreibweise erhalten.
+const stationNames={
+ 1:'Dschebel Aures|Dra el Haua|Wadi Tarfaui|Seddada|Kris|Dgasche|Schott Dscherid|Fetnassa|Beschni|Negua|Mansurah|Kbilli|Tripolis|Kufarah|Kairo|Dschidda|Mekka|Wüste El Nahman|Maskat|Basra|Bagdad|Stromschnellen von Chelab|Wadi Dschehennem|Wadi Murr|Aïn el Khalkhan|El Kasr|Mossul|Baadri|Scheik Adi',
+ 2:'Kaloni|Bebozi|Cheloki|Spandareh|Bebadi|Amadijah|Hajis|Maglana|Tiah|Gumri|Mia|Seraruh|Lizan|Schohrd',
+ 3:'Großer Zab|Garran|Djalah|Beni Seyd|Ghadhim|Bagdad|Hilla|Birs Nimrud|Samara|Tekrit|Thatar|El Deïr|Damaskus|Salehiëh|Kubbet en Nassr|Dümar|Es Suk|Sebdani|Schijit|Sorheïr|Baalbeck|Dschead|Aïn Ata|Tripoli|Beirut|Stambul|Tschatalsche|Indschigis|Wisa|Kirkilissar|Adrianopel',
+ 4:'Bu-kiöj|Geren|Dere-Kiöj|Koschikawak|Dschnibaschlü|Kabatsch|Mastanly|Stajanowa|Maden|Topoklu|Ismilan|Nastan|Kara-Bulak|Barutin|Dubnitza|Nevrekup|Menlik|Derbend|Jenikoi|Tekirlik|Radowa|Dabila|Ostromdscha',
+ 5:'Radowitsch|Karbinzy|Warzy|Sbiganzy|Jerßely|Kilissely|Guriler|Rumelia',
+ 6:'Treska-Konak|Glogovik|Juwelenhöhle|Kolutschin|Rugova|Pacha|Newera-Khan|Gori|Skala|Skutari|Antivari'
+};
+const knownCoordinates={
+ 'Kairo':[30.0444,31.2357],'Tripolis':[32.8872,13.1913],'Kufarah':[24.18,23.31],
+ 'Dschidda':[21.4858,39.1925],'Mekka':[21.3891,39.8579],'Maskat':[23.588,58.3829],
+ 'Basra':[30.5085,47.7804],'Bagdad':[33.3152,44.3661],'Mossul':[36.34,43.13],
+ 'Scheik Adi':[36.77,43.29],'Amadijah':[37.09,43.49],'Gumri':[40.79,43.84],
+ 'Hilla':[32.48,44.43],'Damaskus':[33.5138,36.2765],'Baalbeck':[34.0058,36.2181],
+ 'Tripoli':[34.4367,35.8497],'Beirut':[33.8938,35.5018],'Stambul':[41.0082,28.9784],
+ 'Adrianopel':[41.6771,26.5557],'Tschatalsche':[41.14,28.46],'Wisa':[41.57,27.77],
+ 'Kirkilissar':[41.735,27.225],'Radowitsch':[41.638,22.464],'Menlik':[41.52,23.39],
+ 'Rugova':[42.67,20.25],'Skutari':[42.0683,19.5126],'Antivari':[42.093,19.1]
+};
+const stationRecords=Object.entries(stationNames).flatMap(([book,names])=>names.split('|').map((name,order)=>{
+ const coord=knownCoordinates[name];
+ return {id:'route-station-'+book+'-'+order,book:Number(book),name,routeOrder:order,
+  ...(coord?{lat:coord[0],lng:coord[1]}:{}),
+  region:'Reise-Station · Identifikation/Georeferenzierung wird geprüft',
+  note:'Aus einer sekundären Stationenliste übernommen. Originalschreibweise bleibt erhalten; Primärtext, Kapitel und moderne Identifikation werden noch einzeln geprüft.',
+  stationSource:'Karl-May-Wiki: Stationen der Reise der Helden im Orientzyklus'};
+}));
+stationRecords.forEach(p=>{
+ if(!places.some(x=>x.book===p.book&&x.name.toLocaleLowerCase('de')===p.name.toLocaleLowerCase('de')))places.push(p);
+});
 let selectedBook='all',activeId=null,labelsVisible=true,progress=100;
 const mapNode=document.getElementById('map'),mapHealth=document.getElementById('mapHealth');
 let map=null,markers={},routeLayers=[],loadedTiles=0,failedTiles=0;
@@ -77,7 +108,7 @@ function initMap(){
   if(!Number.isFinite(p.lat)||!Number.isFinite(p.lng))return;
   const icon=L.divIcon({className:'km-marker-wrap',html:'<div class="km-marker uncertain"><span>'+p.book+'</span></div>',iconSize:[28,28],iconAnchor:[14,27],popupAnchor:[0,-25]});
   const marker=L.marker([p.lat,p.lng],{icon,title:p.name,alt:p.name});
-  marker.bindPopup('<div class="popup-title">'+p.name+(p.modernName?' · '+p.modernName:'')+'</div><span class="popup-tag">BAND '+String(p.book).padStart(2,'0')+' · TEXTORT</span><div class="popup-copy">'+p.note+(p.sourcePage?'<br>Textstelle: '+p.sourcePage:'')+'</div>');
+  marker.bindPopup('<div class="popup-title">'+p.name+(p.modernName?' · '+p.modernName:'')+'</div><span class="popup-tag">BAND '+String(p.book).padStart(2,'0')+' · TEXTORT</span><div class="popup-copy">'+p.note+(p.sourcePage?'<br>Textstelle: '+p.sourcePage:p.stationSource?'<br>Quelle: '+p.stationSource:'')+'</div>');
   marker.on('click',()=>selectPlace(p.id,false));marker.bindTooltip(p.name,{permanent:labelsVisible,direction:'right',offset:[8,-10],className:'km-tooltip'});
   markers[p.id]=marker;
  });
@@ -125,8 +156,8 @@ function fitPlaces(){
 function renderList(){
  const list=visiblePlaces(),container=document.getElementById('places');
  const filter=document.getElementById('chapter').value;
- const filtered=filter==='review'?list.filter(p=>p.sourcePage):list;
- container.innerHTML=filtered.map((p,i)=>'<div class="place '+(p.id===activeId?'active':'')+'" data-id="'+p.id+'"><div class="place-index">'+String(i+1).padStart(2,'0')+'</div><div><div class="place-name">'+p.name+(p.modernName?' · '+p.modernName:'')+'</div><div class="place-meta">Band '+p.book+' · '+p.region+'<br>'+p.note+(p.sourcePage?'<br>Textstelle: '+p.sourcePage:'')+'</div></div><div class="place-state">'+(p.sourcePage?'BELEGT':'OFFEN')+'</div></div>').join('');
+ const filtered=filter==='review'?list.filter(p=>p.sourcePage||p.stationSource):list;
+ container.innerHTML=filtered.map((p,i)=>'<div class="place '+(p.id===activeId?'active':'')+'" data-id="'+p.id+'"><div class="place-index">'+String(i+1).padStart(2,'0')+'</div><div><div class="place-name">'+p.name+(p.modernName?' · '+p.modernName:'')+'</div><div class="place-meta">Band '+p.book+' · '+p.region+'<br>'+p.note+(p.sourcePage?'<br>Textstelle: '+p.sourcePage:'')+'</div></div><div class="place-state">'+(p.sourcePage?'TEXT':p.stationSource?'REGISTER':'OFFEN')+'</div></div>').join('');
  container.querySelectorAll('.place').forEach(el=>el.addEventListener('click',()=>selectPlace(el.dataset.id,true)));
  document.getElementById('stopCount').textContent=filtered.length+' ORTSNAMEN';
 }
