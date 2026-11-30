@@ -81,3 +81,12 @@ html,body{min-height:100%;}
 @media(max-width:760px){
  #map{height:calc(62dvh - 65px)!important;min-height:355px!important;bottom:auto!important}
 }
+
+
+/* Six-book Orientzyklus controls */
+.book-label-title{min-width:0;flex:1}
+.book-label-title strong{display:block;max-width:205px;line-height:1.25}
+.book-switch{padding:0 0 15px}
+.book-switch label{display:block;font-size:11px;color:#666b63;margin:0 0 7px}
+.book-switch select{font-size:11px;padding:9px 10px}
+@media(max-width:760px){.book-label-title strong{max-width:none}.book-switch{padding-bottom:12px}}
