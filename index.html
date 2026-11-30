@@ -20,5 +20,14 @@
 </aside>
 <main class="map-wrap"><div class="map-top"><div><div class="eyebrow">KARTE / 00</div><strong>Orient · alle sechs Bände</strong></div><div class="map-actions"><button id="fit" title="Alle Orte anzeigen">↗ <span>Route zeigen</span></button><button id="toggleLabels" aria-pressed="true">Ortsnamen</button></div><div id="map" role="region" aria-label="Interaktive Karte Ägypten, Sinai und Arabische Halbinsel"></div><div id="mapHealth" class="map-health" role="status" aria-live="polite">KARTE: Lade echte Karte…</div><div class="map-note"><span class="note-symbol">i</span><span>Band 6: grün gestrichelt = Reiseverlauf über die im Text genannten Stationen (Zwischenorte teils nicht exakt verortet); gold = belegte Strecke Skutari–Antivari. Andere Bände zeigen vorläufige Register-Reihenfolgen. Ortsnamen bleiben in der Romanform erhalten.</span></div><div class="map-credit">Kartendaten © OpenStreetMap-Mitwirkende</div></main>
 </div>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="app.js?v=der-schut-route-10"></script>
+<script>
+(function(){
+ const status=document.getElementById('mapHealth');
+ function report(message){if(!status)return;status.textContent='KARTE FEHLER · '+message;status.classList.add('is-error');}
+ window.addEventListener('error',function(e){if(e.message)report(e.message+' ('+(e.filename||'Script')+':'+(e.lineno||'?')+')');},true);
+ window.addEventListener('unhandledrejection',function(e){const r=e.reason;report('Promise: '+(r&&r.message?r.message:String(r)));});
+ setTimeout(function(){if(status&&status.textContent==='KARTE: Lade echte Karte…')report('JavaScript-App nicht gestartet – Script/Cache prüfen');},6000);
+})();
+</script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" onerror="document.getElementById('mapHealth').textContent='KARTE FEHLER · Leaflet-CDN nicht erreichbar';document.getElementById('mapHealth').classList.add('is-error')"></script><script src="app.js?v=route-debug-11"></script>
 </body></html>
