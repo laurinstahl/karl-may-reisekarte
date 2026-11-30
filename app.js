@@ -167,12 +167,19 @@ function drawRoute(){
     routeLayers.push(L.polyline([[a.lat,a.lng],[b.lat,b.lng]],{color:'#b88945',weight:4,opacity:.95,interactive:false}).addTo(map));
    return; // skip remaining volume logic for this book inside forEach
   }
-  // Other volumes retain the secondary station index, clearly provisional
-  // until each segment is verified against the primary text.
-  const sequence=stationRecords.filter(p=>p.book===bookId).sort((a,b)=>a.routeOrder-b.routeOrder);
+  // Use the georeferenced book-specific anchor stops as a visible provisional route.
+  // The anchors are explicitly marked as approximate until checked chapter by chapter.
+  const routeStopIds={
+   1:['1-cairo','1-suez','1-sinai','1-aqaba','1-mecca'],
+   2:['2-diyarbakir','2-mardin','2-mosul','2-kurdistan'],
+   3:['3-baghdad','3-mosul','3-aleppo','3-istanbul'],
+   4:['4-istanbul','4-edirne','4-plovdiv','4-sofia','route-station-4-16'],
+   5:['5-shkoder','5-tirana','5-durres','5-montenegro']
+  };
+  const sequence=(routeStopIds[bookId]||[]).map(id=>places.find(p=>p.id===id)).filter(Boolean);
   const total=sequence.length,shown=Math.max(1,Math.ceil(total*progress/100));
   const coords=sequence.slice(0,shown).filter(p=>Number.isFinite(p.lat)&&Number.isFinite(p.lng)).map(p=>[p.lat,p.lng]);
-  if(coords.length>1)routeLayers.push(L.polyline(coords,{color:'#b88945',weight:2,dashArray:'5 8',opacity:.48,interactive:false}).addTo(map));
+  if(coords.length>1)routeLayers.push(L.polyline(coords,{color:'#b88945',weight:3,dashArray:'6 7',opacity:.82,interactive:false}).addTo(map));
  });
 }
 function fitPlaces(){
