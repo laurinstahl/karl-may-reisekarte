@@ -70,15 +70,15 @@ const places=[
  {id:'6-stambul',book:6,name:'Stambul',modernName:'Istanbul',lat:41.0082,lng:28.9784,region:'Türkei',note:'Romanname für Istanbul.',sourcePage:'GR06 (1892), S. 320'},
  {id:'6-gori',book:6,name:'Gori',region:'Westbalkan · Lage offen',note:'Textgenannter Ort; nicht mit dem georgischen Gori gleichgesetzt.',sourcePage:'GR06 (1892), S. 484–485'},
  {id:'6-skala',book:6,name:'Skala',region:'Westbalkan · Lage offen',note:'Textgenannter Ort; moderne Identifikation offen.',sourcePage:'GR06 (1892), S. 152, 474'},
- {id:'6-allia',book:6,name:'Allia',region:'Westbalkan · Lage offen',note:'Textgenannter Ort; keine Koordinate bis zur Identifikation.',sourcePage:'GR06 (1892), S. 170–172'},
+ {id:'6-allia',book:6,name:'Allia',region:'Westbalkan · Lage offen',note:'Textgenannter Ort; keine Koordinate bis zur Identifikation.',stationSource:'Hausschatz-Variante; im GR06-Text noch nicht verifiziert'},
  {id:'6-plavnicza',book:6,name:'Plavnicza',region:'Westbalkan · Lage offen',note:'Historische Schreibform; moderne Entsprechung nicht verifiziert.',sourcePage:'GR06 (1892), S. 474'},
- {id:'6-rieka',book:6,name:'Rieka',region:'Westbalkan · Lage offen',note:'Textgenannter Ort; nicht ohne Prüfung modern verortet.',sourcePage:'GR06 (1892), S. 474'},
+ {id:'6-rieka',book:6,name:'Rieka',region:'Westbalkan · Lage offen',note:'Textgenannter Ort; nicht ohne Prüfung modern verortet.',stationSource:'Hausschatz-Variante; im GR06-Text noch nicht verifiziert'},
  {id:'6-pacha',book:6,name:'Pacha',region:'Albanien · Lage offen',note:'Textname; mögliche Gleichsetzung mit Puka ist in der Forschung nicht sicher.',sourcePage:'GR06 (1892), S. 152'},
  {id:'6-spassa',book:6,name:'Spasia',aliases:['Spassa'],region:'Albanien · Lage offen',note:'Textgenannter Ort; keine sichere moderne Entsprechung.',sourcePage:'GR06 (1892), S. 307, 474'},
  {id:'6-joska',book:6,name:'Joska',region:'Westbalkan · Lage offen',note:'Im Text genannter Tal-/Flussname; nicht präzise georeferenziert.',sourcePage:'GR06 (1892), S. 474',
  {id:'6-karanirwan-khan',book:6,name:'Karanirwan-Khan',region:'Fiktiver/unsicherer Schauplatz',note:'Textgenannter Khan; kein bestätigter heutiger Ort, daher ohne Koordinate.',sourcePage:'GR06 (1892), S. 4, 201–203'},
- {id:'6-saloniki',book:6,name:'Saloniki',modernName:'Thessaloniki',lat:40.6401,lng:22.9444,region:'Griechenland',note:'Im Text als Weiterreise per Schiff genannt.',sourcePage:'GR06 (1892), S. 170–172'},
- {id:'6-uskub',book:6,name:'Uskub',modernName:'Skopje',lat:41.9981,lng:21.4254,region:'Nordmazedonien',note:'Im Text als Weiterreise per Bahn genannt.',sourcePage:'GR06 (1892), S. 170–172'}
+
+
 ];
 // Stationenlisten nach Band; Sekundärregister zur Volltextprüfung, Originalschreibweise erhalten.
 const stationNames={
