@@ -5,13 +5,16 @@ Ein interaktiver, responsiver Kartenprototyp für Reisewege in Karl Mays Werken.
 ## Aktueller Stand
 
 - Alle sechs Bände des Orientzyklus sind auswählbar, zusätzlich eine Gesamtansicht.
-- Jeder Band besitzt eigene geografische Ortsanker und eine getrennte Orientierungslinie.
+- Die Bandwahl, die Quellenfilterung und die Ortsliste sind miteinander verknüpft.
+- Bandübergänge zeigen die erzählerische Fortsetzung statt sechs isolierter Karten.
+- Der Ortsregister-Ausbau für Band 6 enthält 28 im Text auftauchende Orts-/Landschaftsnamen; unklare Namen bleiben ohne präzise Koordinate.
+- Die Liste ist bewusst nicht als vollständig ausgegeben, solange die Volltextprüfung aller sechs Bände nicht abgeschlossen ist.
 - Die Ortsliste und Karte reagieren auf die Band-Auswahl.
 - Ortsanker sind bewusst als **vorläufig** markiert; Kapitelzuordnung und exakte Figurenroute werden erst nach Textprüfung als bestätigt ausgewiesen.
 
 ## Datenqualität und Grenzen
 
-Die aktuelle Erweiterung ist die vollständige **Bandstruktur** des Orientzyklus, aber noch keine abschließend textkritisch verifizierte Routenrekonstruktion. Ortsmarker in den Bänden 2–6 dienen vorerst der geografischen Orientierung. Die gestrichelten Linien verbinden Anker innerhalb eines Bandes und sind keine belegten Reiserouten. Orte, Reihenfolge und Kapitelverweise müssen anhand der Primärtexte einzeln geprüft werden.
+Die aktuelle Erweiterung ist die vollständige **Bandstruktur**, aber noch kein vollständiges Ortsregister aller sechs Bücher. Frühere Anker in den Bänden 1–5 sind weiterhin Arbeitsdaten und müssen noch am Primärtext geprüft werden. Der Band-6-Ausbau verwendet Ortsnamen aus der Hausschatz-Fassung und unterscheidet Romanname, moderne Entsprechung und unsichere Identifikation. Die Ortsliste zeigt Textstellen; ungeklärte Ortslagen erhalten keine präzise Kartenkoordinate. Nur die ausdrücklich belegten Teilstrecken Skutari–Antivari–Saloniki–Uskub werden derzeit als Route verbunden. Das ist noch keine vollständige Rekonstruktion des gesamten Reisewegs.
 
 ## Bände
 
@@ -40,6 +43,10 @@ Die aktuelle Erweiterung ist die vollständige **Bandstruktur** des Orientzyklus
 Workflow liegt unter `.github/workflows/pages.yml`. Einmalig im Repository unter **Settings → Pages → Build and deployment → Source** die Option **GitHub Actions** auswählen. Danach wird bei Push auf `main` automatisch veröffentlicht.
 
 ## Quellen zur Textprüfung
+
+- [Karl-May-Gesellschaft: Orientzyklus – Primärtexte und Textgeschichte](https://www.karl-may-gesellschaft.de/kmg/primlit/reise/orient/index.htm)
+- [Karl-May-Gesellschaft: Der Schut – Hausschatz-Fassung](https://www.karl-may-gesellschaft.de/kmg/primlit/reise/orient/schut/schut-hs.htm)
+- [Karl-May-Gesellschaft: Von Arnauten und Skipetaren – Diskussion historischer Ortsnamen und unsicherer Identifikationen](https://www.karl-may-gesellschaft.de/kmg/seklit/JbKMG/1994/247.htm)
 
 - [Karl-May-Gesellschaft: Durch die Wüste](https://www.karl-may-gesellschaft.de/kmg/primlit/reise/orient/wueste/index.htm)
 - [Karl-May-Wiki: Durch die Wüste](https://karl-may-wiki.de/index.php/Durch_die_W%C3%BCste_(GR1))
