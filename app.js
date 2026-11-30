@@ -126,7 +126,7 @@ function renderList(){
  const list=visiblePlaces(),container=document.getElementById('places');
  const filter=document.getElementById('chapter').value;
  const filtered=filter==='review'?list.filter(p=>p.sourcePage):list;
- container.innerHTML=filtered.map((p,i)=>'<div class="place '+(p.id===activeId?'active':'')+'" data-id="'+p.id+'"><div class="place-index">'+String(i+1).padStart(2,'0')+'</div><div><div class="place-name">'+p.name+(p.modernName?' · '+p.modernName:'')+'</div><div class="place-meta">Band '+p.book+' · '+p.region+'<br>'+p.note+(p.sourcePage?'<br>Textstelle: '+p.sourcePage:'')+'</div></div><div class="place-state">OFFEN</div></div>').join('');
+ container.innerHTML=filtered.map((p,i)=>'<div class="place '+(p.id===activeId?'active':'')+'" data-id="'+p.id+'"><div class="place-index">'+String(i+1).padStart(2,'0')+'</div><div><div class="place-name">'+p.name+(p.modernName?' · '+p.modernName:'')+'</div><div class="place-meta">Band '+p.book+' · '+p.region+'<br>'+p.note+(p.sourcePage?'<br>Textstelle: '+p.sourcePage:'')+'</div></div><div class="place-state">'+(p.sourcePage?'BELEGT':'OFFEN')+'</div></div>').join('');
  container.querySelectorAll('.place').forEach(el=>el.addEventListener('click',()=>selectPlace(el.dataset.id,true)));
  document.getElementById('stopCount').textContent=filtered.length+' ORTSNAMEN';
 }
