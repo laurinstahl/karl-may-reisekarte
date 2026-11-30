@@ -23,11 +23,24 @@
 <script>
 (function(){
  const status=document.getElementById('mapHealth');
- function report(message){if(!status)return;status.textContent='KARTE FEHLER · '+message;status.classList.add('is-error');}
+ function report(message,error=true){if(!status)return;status.textContent=(error?'KARTE FEHLER · ':'KARTE · ')+message;status.classList.toggle('is-error',error);}
  window.addEventListener('error',function(e){if(e.message)report(e.message+' ('+(e.filename||'Script')+':'+(e.lineno||'?')+')');},true);
  window.addEventListener('unhandledrejection',function(e){const r=e.reason;report('Promise: '+(r&&r.message?r.message:String(r)));});
- setTimeout(function(){if(status&&status.textContent==='KARTE: Lade echte Karte…')report('JavaScript-App nicht gestartet – Script/Cache prüfen');},6000);
+ function loadScript(url,done){const s=document.createElement('script');s.src=url;s.onload=()=>done(null);s.onerror=()=>done(new Error('Fehler beim Laden: '+url));document.head.appendChild(s);}
+ function loadLeaflet(urls,index){
+  if(index>=urls.length){report('Leaflet konnte von keinem CDN geladen werden. Internet-/Content-Blocker prüfen.');return;}
+  loadScript(urls[index],function(err){
+   if(err||!window.L){loadLeaflet(urls,index+1);return;}
+   report('Leaflet geladen – starte Atlas…',false);
+   loadScript('app.js?v=map-fix-20261130-1411',function(appErr){
+    if(appErr)report('Atlas-Script konnte nicht geladen werden: '+appErr.message);
+    else setTimeout(function(){if(status&&status.textContent.indexOf('Atlas…')!==-1)report('Atlas-Initialisierung blieb hängen.');},4000);
+   });
+  });
+ }
+ setTimeout(function(){if(status&&status.textContent.indexOf('Lade')!==-1)report('Start-Skripte antworten nicht – aktualisierte Atlas-Adresse verwenden.');},12000);
+ status.textContent='KARTE: Lade echte Karte…';
+ loadLeaflet(['https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js','https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'],0);
 })();
 </script>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" onerror="document.getElementById('mapHealth').textContent='KARTE FEHLER · Leaflet-CDN nicht erreichbar';document.getElementById('mapHealth').classList.add('is-error')"></script><script src="app.js?v=route-debug-11"></script>
 </body></html>
