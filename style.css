@@ -37,3 +37,14 @@
 #map .atlas-svg .marker-halo{fill:#f9f6ee!important;stroke:#c18b42!important;stroke-width:3!important}
 #map .atlas-svg .marker-dot{fill:#c18b42!important;stroke:#f9f6ee!important;stroke-width:2!important}
 @media(max-width:760px){#map{top:65px!important;bottom:0!important}}
+
+
+/* Viewport resilience + visible DOM render diagnostics */
+html,body{min-height:100%;}
+.shell{height:100dvh!important;min-height:640px!important;}
+.map-wrap{min-height:640px!important;overflow:hidden!important;}
+#map{min-height:565px!important;}
+#map .atlas-svg{preserveAspectRatio: xMidYMid meet;}
+.map-health{position:absolute;top:86px;left:16px;z-index:402;padding:7px 10px;background:rgba(251,250,246,.96);border:1px solid var(--line);font:500 10px 'DM Mono',monospace;color:var(--green);box-shadow:0 2px 8px #0001;pointer-events:none;}
+.map-health.is-error{color:#9b3f30;border-color:#c98b7c;}
+@media(max-width:760px){.shell{height:auto!important;min-height:100dvh!important;}.map-wrap{height:62dvh!important;min-height:420px!important;}#map{min-height:355px!important;}.map-health{top:74px;left:10px;}}
