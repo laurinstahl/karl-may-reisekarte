@@ -1,0 +1,93 @@
+{
+  "status": "provisional",
+  "source_note": "Arbeitsrouten, noch nicht kapitelgenau anhand der Primärtexte verifiziert. Nur Ortsanker mit Koordinaten werden verbunden.",
+  "byBook": {
+    "1": "stationRecords",
+    "2": [
+      "2-diyarbakir",
+      "2-mardin",
+      "2-mosul",
+      "2-kurdistan"
+    ],
+    "3": [
+      "3-baghdad",
+      "3-mosul",
+      "3-aleppo",
+      "3-istanbul"
+    ],
+    "4": [
+      "4-istanbul",
+      "4-edirne",
+      "4-plovdiv",
+      "4-sofia",
+      "route-station-4-16"
+    ],
+    "5": [
+      "route-station-5-0",
+      "5-shkoder",
+      "5-tirana",
+      "5-durres",
+      "5-montenegro"
+    ],
+    "31": [
+      "america-31-0",
+      "america-31-1",
+      "america-31-2"
+    ],
+    "32": [
+      "america-32-0",
+      "america-32-1",
+      "america-32-2"
+    ],
+    "33": [
+      "america-33-0",
+      "america-33-1",
+      "america-33-2"
+    ],
+    "34": [
+      "america-34-0",
+      "america-34-1",
+      "america-34-2"
+    ],
+    "35": [
+      "america-35-0",
+      "america-35-1"
+    ],
+    "36": [
+      "america-36-0",
+      "america-36-1",
+      "america-36-2"
+    ],
+    "37": [
+      "america-37-0"
+    ],
+    "38": [
+      "america-38-0",
+      "america-38-1"
+    ],
+    "39": [
+      "america-39-0",
+      "america-39-1"
+    ],
+    "40": [
+      "america-40-0",
+      "america-40-1",
+      "america-40-2"
+    ],
+    "41": [
+      "america-41-0"
+    ]
+  },
+  "continuity": {
+    "orient": [
+      "route-station-1-26",
+      "route-station-1-28",
+      "route-station-2-5",
+      "2-kurdistan"
+    ],
+    "balkans": [
+      "route-station-4-16",
+      "route-station-5-0"
+    ]
+  }
+}
