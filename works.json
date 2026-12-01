@@ -1,0 +1,257 @@
+[
+  {
+    "id": 1,
+    "title": "Durch die Wüste",
+    "group": "Orientzyklus · Band"
+  },
+  {
+    "id": 2,
+    "title": "Durchs wilde Kurdistan",
+    "group": "Orientzyklus · Band"
+  },
+  {
+    "id": 3,
+    "title": "Von Bagdad nach Stambul",
+    "group": "Orientzyklus · Band"
+  },
+  {
+    "id": 4,
+    "title": "In den Schluchten des Balkan",
+    "group": "Orientzyklus · Band"
+  },
+  {
+    "id": 5,
+    "title": "Durch das Land der Skipetaren",
+    "group": "Orientzyklus · Band"
+  },
+  {
+    "id": 6,
+    "title": "Der Schut",
+    "group": "Orientzyklus · Band"
+  },
+  {
+    "id": 7,
+    "title": "Im Lande des Mahdi I",
+    "group": "Mahdi-Romane"
+  },
+  {
+    "id": 8,
+    "title": "Im Lande des Mahdi II",
+    "group": "Mahdi-Romane"
+  },
+  {
+    "id": 9,
+    "title": "Im Lande des Mahdi III",
+    "group": "Mahdi-Romane"
+  },
+  {
+    "id": 10,
+    "title": "Satan und Ischariot II",
+    "group": "Satan und Ischariot"
+  },
+  {
+    "id": 11,
+    "title": "Im Reiche des silbernen Löwen I",
+    "group": "Silberner Löwe"
+  },
+  {
+    "id": 12,
+    "title": "Im Reiche des silbernen Löwen II",
+    "group": "Silberner Löwe"
+  },
+  {
+    "id": 13,
+    "title": "Im Reiche des silbernen Löwen III",
+    "group": "Silberner Löwe"
+  },
+  {
+    "id": 14,
+    "title": "Im Reiche des silbernen Löwen IV",
+    "group": "Silberner Löwe"
+  },
+  {
+    "id": 15,
+    "title": "Am Jenseits",
+    "group": "Spätwerk"
+  },
+  {
+    "id": 16,
+    "title": "Ardistan und Dschinnistan I",
+    "group": "Spätwerk"
+  },
+  {
+    "id": 17,
+    "title": "Ardistan und Dschinnistan II",
+    "group": "Spätwerk"
+  },
+  {
+    "id": 18,
+    "title": "Eine Ghasuah",
+    "group": "Erzählungen"
+  },
+  {
+    "id": 19,
+    "title": "Nûr es Semâ – Himmelslicht",
+    "group": "Erzählungen"
+  },
+  {
+    "id": 20,
+    "title": "Christi Blut und Gerechtigkeit",
+    "group": "Erzählungen"
+  },
+  {
+    "id": 21,
+    "title": "Er Raml el Helahk",
+    "group": "Erzählungen"
+  },
+  {
+    "id": 22,
+    "title": "Blutrache",
+    "group": "Erzählungen"
+  },
+  {
+    "id": 23,
+    "title": "Bei den Aussätzigen",
+    "group": "Erzählungen"
+  },
+  {
+    "id": 24,
+    "title": "Der Kutb",
+    "group": "Erzählungen"
+  },
+  {
+    "id": 25,
+    "title": "Der Kys-Kaptschiji",
+    "group": "Erzählungen"
+  },
+  {
+    "id": 26,
+    "title": "Maria oder Fatima",
+    "group": "Erzählungen"
+  },
+  {
+    "id": 27,
+    "title": "Die „Umm ed Dschamahl“",
+    "group": "Erzählungen"
+  },
+  {
+    "id": 28,
+    "title": "Abdahn Effendi",
+    "group": "Erzählungen"
+  },
+  {
+    "id": 29,
+    "title": "Merhameh",
+    "group": "Erzählungen"
+  },
+  {
+    "id": 30,
+    "title": "Eine Befreiung",
+    "group": "Erzählungen"
+  },
+  {
+    "id": 31,
+    "title": "Winnetou I",
+    "group": "Amerika · Winnetou"
+  },
+  {
+    "id": 32,
+    "title": "Winnetou II",
+    "group": "Amerika · Winnetou"
+  },
+  {
+    "id": 33,
+    "title": "Winnetou III",
+    "group": "Amerika · Winnetou"
+  },
+  {
+    "id": 34,
+    "title": "Old Surehand I",
+    "group": "Amerika · Old Surehand"
+  },
+  {
+    "id": 35,
+    "title": "Old Surehand II",
+    "group": "Amerika · Old Surehand"
+  },
+  {
+    "id": 36,
+    "title": "Old Surehand III",
+    "group": "Amerika · Old Surehand"
+  },
+  {
+    "id": 37,
+    "title": "Der Schatz im Silbersee",
+    "group": "Amerika · weitere Reiseerzählungen"
+  },
+  {
+    "id": 38,
+    "title": "Satan und Ischariot I",
+    "group": "Amerika · Satan und Ischariot"
+  },
+  {
+    "id": 39,
+    "title": "Satan und Ischariot III",
+    "group": "Amerika · Satan und Ischariot"
+  },
+  {
+    "id": 40,
+    "title": "Am Rio de la Plata",
+    "group": "Südamerika"
+  },
+  {
+    "id": 41,
+    "title": "In den Cordilleren",
+    "group": "Südamerika"
+  },
+  {
+    "id": 42,
+    "title": "Winnetou IV",
+    "group": "Amerika · Winnetou"
+  },
+  {
+    "id": 43,
+    "title": "Orangen und Datteln",
+    "group": "Orient · Reiseerzählungen"
+  },
+  {
+    "id": 44,
+    "title": "Am Stillen Ozean",
+    "group": "Südostasien · Reiseerzählungen"
+  },
+  {
+    "id": 45,
+    "title": "Auf fremden Pfaden",
+    "group": "Reise- und Erzählband"
+  },
+  {
+    "id": 46,
+    "title": "Weihnacht!",
+    "group": "Amerika · Orient · Reiseerzählung"
+  },
+  {
+    "id": 47,
+    "title": "Und Friede auf Erden!",
+    "group": "Orient · Spätwerk"
+  },
+  {
+    "id": 48,
+    "title": "El Sendador",
+    "group": "Südamerika · Reiseerzählung"
+  },
+  {
+    "id": 49,
+    "title": "Im wilden Westen Nordamerikas",
+    "group": "Amerika · Reiseerzählung"
+  },
+  {
+    "id": 50,
+    "title": "Der Ölprinz",
+    "group": "Amerika · Jugend-/Reiseerzählung"
+  },
+  {
+    "id": 51,
+    "title": "Das Vermächtnis des Inka",
+    "group": "Südamerika · Reiseerzählung"
+  }
+]
