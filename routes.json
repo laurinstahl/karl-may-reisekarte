@@ -89,5 +89,47 @@
       "route-station-4-16",
       "route-station-5-0"
     ]
-  }
+  },
+  "verifiedTextSegments": [
+    {
+      "book": 1,
+      "work": "Durch die Wüste",
+      "status": "text-sequence-verified",
+      "georeferencing": "pending",
+      "places": [
+        "Dschebel Aures",
+        "Dra el Haua",
+        "Dschebel Tarfaui",
+        "Seddada",
+        "Kris",
+        "Dgasche",
+        "Schott Dscherid",
+        "Fetnassa",
+        "Kbilli"
+      ],
+      "source": {
+        "title": "Durch die Wüste – Hausschatz-Fassung, Karl-May-Gesellschaft",
+        "url": "https://www.karl-may-gesellschaft.de/kmg/primlit/reise/orient/wueste/wueste-hs.htm",
+        "scope": "Der Text bestätigt die Reihenfolge der genannten Orts- und Landschaftsstationen im Auftaktabschnitt."
+      },
+      "note": "Textfolge direkt im Primärtext geprüft. Moderne Ortsidentifikation und belastbare Koordinaten sind noch nicht für alle Stationen geklärt; deshalb noch keine endgültige Kartenlinie."
+    }
+  ],
+  "sourceReferences": [
+    {
+      "title": "Karl-May-Gesellschaft: Originaltexte nach Werkgruppen",
+      "url": "https://www.karl-may-gesellschaft.de/kmg/primlit/indexw.php",
+      "role": "Primärtextkatalog und Werkabgrenzung"
+    },
+    {
+      "title": "Karl-May-Gesellschaft: Gesammelte Reiseerzählungen",
+      "url": "https://www.karl-may-gesellschaft.de/kmg/primlit/reise/gr/index.htm",
+      "role": "Reise-Erzählungs-Ausgaben und bibliografische Ordnung"
+    },
+    {
+      "title": "Karl-May-Wiki: Stationen des Orientzyklus",
+      "url": "https://www.karl-may-wiki.de/index.php/Orientzyklus",
+      "role": "Sekundäres Stationsregister; nur als Suchhilfe, nicht als Ersatz für Primärtext"
+    }
+  ]
 }
