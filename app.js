@@ -435,25 +435,10 @@ function drawRoute(){
   }
   // Use the georeferenced book-specific anchor stops as a visible provisional route.
   // The anchors are explicitly marked as approximate until checked chapter by chapter.
-  const routeStopIds={
-   1:stationRecords.filter(p=>p.book===1&&Number.isFinite(p.lat)&&Number.isFinite(p.lng)).sort((a,b)=>a.routeOrder-b.routeOrder),
-   2:['2-diyarbakir','2-mardin','2-mosul','2-kurdistan'],
-   3:['3-baghdad','3-mosul','3-aleppo','3-istanbul'],
-   4:['4-istanbul','4-edirne','4-plovdiv','4-sofia','route-station-4-16'],
-   5:['route-station-5-0','5-shkoder','5-tirana','5-durres','5-montenegro'],
-   31:['america-31-0','america-31-1','america-31-2'],
-   32:['america-32-0','america-32-1','america-32-2'],
-   33:['america-33-0','america-33-1','america-33-2'],
-   34:['america-34-0','america-34-1','america-34-2'],
-   35:['america-35-0','america-35-1'],
-   36:['america-36-0','america-36-1','america-36-2'],
-   37:['america-37-0'],
-   38:['america-38-0','america-38-1'],
-   39:['america-39-0','america-39-1'],
-   40:['america-40-0','america-40-1','america-40-2'],
-   41:['america-41-0']
-  };
-  const sequence=(routeStopIds[bookId]||[]).map(item=>typeof item==='string'?places.find(p=>p.id===item):item).filter(p=>p&&Number.isFinite(p.lat)&&Number.isFinite(p.lng));
+  const routeConfig=window.KM_ROUTES;
+  const routeStopIds=routeConfig.byBook;
+  const routeEntry=routeStopIds[bookId]||[];
+  const sequence=(routeEntry==='stationRecords'?stationRecords.filter(p=>p.book===1&&Number.isFinite(p.lat)&&Number.isFinite(p.lng)).sort((a,b)=>a.routeOrder-b.routeOrder):routeEntry).map(item=>typeof item==='string'?places.find(p=>p.id===item):item).filter(p=>p&&Number.isFinite(p.lat)&&Number.isFinite(p.lng));
   const total=sequence.length,shown=Math.max(1,Math.ceil(total*progress/100));
   const coords=sequence.slice(0,shown).filter(p=>Number.isFinite(p.lat)&&Number.isFinite(p.lng)).map(p=>[p.lat,p.lng]);
   if(coords.length>1)routeLayers.push(L.polyline(coords,{color:'#b88945',weight:3,dashArray:'6 7',opacity:.82,interactive:false}).addTo(map));
@@ -462,7 +447,7 @@ function drawRoute(){
  // These are the mapped textual station markers; intermediate places without
  // secure coordinates are omitted, so this is a provisional dashed connection.
  if(selectedWorks.has(1)||selectedWorks.has(2)){
-  const continuationIds=['route-station-1-26','route-station-1-28','route-station-2-5','2-kurdistan'];
+  const continuationIds=routeConfig.continuity.orient;
   const continuation=continuationIds.map(id=>places.find(p=>p.id===id)).filter(p=>p&&Number.isFinite(p.lat)&&Number.isFinite(p.lng));
   const shown=Math.max(1,Math.ceil(continuation.length*progress/100));
   const coords=continuation.slice(0,shown).map(p=>[p.lat,p.lng]);
@@ -472,7 +457,7 @@ function drawRoute(){
  // 3→4 meets at Istanbul; 5→6 meets at Shkodër/Skutari (same mapped city).
  // 4→5 continues from Menlik to Radowitsch. This connector is provisional.
  if(selectedWorks.has(4)||selectedWorks.has(5)){
-  const bridgeIds=['route-station-4-16','route-station-5-0'];
+  const bridgeIds=routeConfig.continuity.balkans;
   const bridge=bridgeIds.map(id=>places.find(p=>p.id===id)).filter(p=>p&&Number.isFinite(p.lat)&&Number.isFinite(p.lng));
   if(bridge.length===2)routeLayers.push(L.polyline(bridge.map(p=>[p.lat,p.lng]),{color:'#b88945',weight:4,dashArray:'5 6',opacity:.95,interactive:false}).addTo(map));
  }
