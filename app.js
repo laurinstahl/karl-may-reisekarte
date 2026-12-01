@@ -6,7 +6,7 @@ const books=[
  {id:5,title:'Durch das Land der Skipetaren',region:'Albanien · Westbalkan',source:'Textabgleich offen',continuity:'Die Skipetaren-Erzählung geht aus Band 4 hervor und setzt sich in Band 6 fort.'},
  {id:6,title:'Der Schut',region:'Westbalkan · Adriaraum',source:'Textabgleich offen',continuity:'Der Schut schließt die Skipetaren-Erzählung ab. Der Anhang über Rihs Tod ist laut Karl-May-Gesellschaft nur lose mit der Haupterzählung verbunden.'}
 ];
-const works=[{"id":1,"title":"Durch die Wüste","group":"Orientzyklus · Band"},{"id":2,"title":"Durchs wilde Kurdistan","group":"Orientzyklus · Band"},{"id":3,"title":"Von Bagdad nach Stambul","group":"Orientzyklus · Band"},{"id":4,"title":"In den Schluchten des Balkan","group":"Orientzyklus · Band"},{"id":5,"title":"Durch das Land der Skipetaren","group":"Orientzyklus · Band"},{"id":6,"title":"Der Schut","group":"Orientzyklus · Band"},{"id":7,"title":"Im Lande des Mahdi I","group":"Mahdi-Romane"},{"id":8,"title":"Im Lande des Mahdi II","group":"Mahdi-Romane"},{"id":9,"title":"Im Lande des Mahdi III","group":"Mahdi-Romane"},{"id":10,"title":"Satan und Ischariot II","group":"Satan und Ischariot"},{"id":11,"title":"Im Reiche des silbernen Löwen I","group":"Silberner Löwe"},{"id":12,"title":"Im Reiche des silbernen Löwen II","group":"Silberner Löwe"},{"id":13,"title":"Im Reiche des silbernen Löwen III","group":"Silberner Löwe"},{"id":14,"title":"Im Reiche des silbernen Löwen IV","group":"Silberner Löwe"},{"id":15,"title":"Am Jenseits","group":"Spätwerk"},{"id":16,"title":"Ardistan und Dschinnistan I","group":"Spätwerk"},{"id":17,"title":"Ardistan und Dschinnistan II","group":"Spätwerk"},{"id":18,"title":"Eine Ghasuah","group":"Erzählungen"},{"id":19,"title":"Nûr es Semâ – Himmelslicht","group":"Erzählungen"},{"id":20,"title":"Christi Blut und Gerechtigkeit","group":"Erzählungen"},{"id":21,"title":"Er Raml el Helahk","group":"Erzählungen"},{"id":22,"title":"Blutrache","group":"Erzählungen"},{"id":23,"title":"Bei den Aussätzigen","group":"Erzählungen"},{"id":24,"title":"Der Kutb","group":"Erzählungen"},{"id":25,"title":"Der Kys-Kaptschiji","group":"Erzählungen"},{"id":26,"title":"Maria oder Fatima","group":"Erzählungen"},{"id":27,"title":"Die „Umm ed Dschamahl“","group":"Erzählungen"},{"id":28,"title":"Abdahn Effendi","group":"Erzählungen"},{"id":29,"title":"Merhameh","group":"Erzählungen"},{"id":30,"title":"Eine Befreiung","group":"Erzählungen"}];
+const works=[{"id":1,"title":"Durch die Wüste","group":"Orientzyklus · Band"},{"id":2,"title":"Durchs wilde Kurdistan","group":"Orientzyklus · Band"},{"id":3,"title":"Von Bagdad nach Stambul","group":"Orientzyklus · Band"},{"id":4,"title":"In den Schluchten des Balkan","group":"Orientzyklus · Band"},{"id":5,"title":"Durch das Land der Skipetaren","group":"Orientzyklus · Band"},{"id":6,"title":"Der Schut","group":"Orientzyklus · Band"},{"id":7,"title":"Im Lande des Mahdi I","group":"Mahdi-Romane"},{"id":8,"title":"Im Lande des Mahdi II","group":"Mahdi-Romane"},{"id":9,"title":"Im Lande des Mahdi III","group":"Mahdi-Romane"},{"id":10,"title":"Satan und Ischariot II","group":"Satan und Ischariot"},{"id":11,"title":"Im Reiche des silbernen Löwen I","group":"Silberner Löwe"},{"id":12,"title":"Im Reiche des silbernen Löwen II","group":"Silberner Löwe"},{"id":13,"title":"Im Reiche des silbernen Löwen III","group":"Silberner Löwe"},{"id":14,"title":"Im Reiche des silbernen Löwen IV","group":"Silberner Löwe"},{"id":15,"title":"Am Jenseits","group":"Spätwerk"},{"id":16,"title":"Ardistan und Dschinnistan I","group":"Spätwerk"},{"id":17,"title":"Ardistan und Dschinnistan II","group":"Spätwerk"},{"id":18,"title":"Eine Ghasuah","group":"Erzählungen"},{"id":19,"title":"Nûr es Semâ – Himmelslicht","group":"Erzählungen"},{"id":20,"title":"Christi Blut und Gerechtigkeit","group":"Erzählungen"},{"id":21,"title":"Er Raml el Helahk","group":"Erzählungen"},{"id":22,"title":"Blutrache","group":"Erzählungen"},{"id":23,"title":"Bei den Aussätzigen","group":"Erzählungen"},{"id":24,"title":"Der Kutb","group":"Erzählungen"},{"id":25,"title":"Der Kys-Kaptschiji","group":"Erzählungen"},{"id":26,"title":"Maria oder Fatima","group":"Erzählungen"},{"id":27,"title":"Die „Umm ed Dschamahl“","group":"Erzählungen"},{"id":28,"title":"Abdahn Effendi","group":"Erzählungen"},{"id":29,"title":"Merhameh","group":"Erzählungen"},{"id":30,"title":"Eine Befreiung","group":"Erzählungen"},{"id":31,"title":"Winnetou I","group":"Amerika · Winnetou"},{"id":32,"title":"Winnetou II","group":"Amerika · Winnetou"},{"id":33,"title":"Winnetou III","group":"Amerika · Winnetou"},{"id":34,"title":"Old Surehand I","group":"Amerika · Old Surehand"},{"id":35,"title":"Old Surehand II","group":"Amerika · Old Surehand"},{"id":36,"title":"Old Surehand III","group":"Amerika · Old Surehand"},{"id":37,"title":"Der Schatz im Silbersee","group":"Amerika · weitere Reiseerzählungen"},{"id":38,"title":"Satan und Ischariot I","group":"Amerika · Satan und Ischariot"},{"id":39,"title":"Satan und Ischariot III","group":"Amerika · Satan und Ischariot"},{"id":40,"title":"Am Rio de la Plata","group":"Südamerika"},{"id":41,"title":"In den Cordilleren","group":"Südamerika"}];
 const places=[
  // Band 1 – vorhandene Arbeitsanker, keine bestätigte Figurenroute
  {id:'1-cairo',book:1,name:'Kairo',lat:30.0444,lng:31.2357,region:'Ägypten',note:'Geografischer Orientierungsanker. Konkrete Szene und Kapitelposition noch nicht verifiziert.'},
@@ -81,6 +81,270 @@ const places=[
 
 
 ];
+// Ergänzte Amerika- und Südamerika-Ortsanker; unsichere Schauplätze sind ausdrücklich markiert.
+const americaPlaces = [
+  {
+    "id": "america-31-0",
+    "book": 31,
+    "name": "St. Louis",
+    "lat": 38.627,
+    "lng": -90.199,
+    "region": "Missouri",
+    "note": "Winnetou I: geografischer Ausgangsanker; keine exakte Szenenposition.",
+    "stationSource": "Karl-May-Gesellschaft: Primärtext/Originalausgaben; geografischer Arbeitsanker, keine kapitelgenaue Route"
+  },
+  {
+    "id": "america-31-1",
+    "book": 31,
+    "name": "Rio Pecos",
+    "lat": 32.3,
+    "lng": -104.3,
+    "region": "New Mexico / Texas",
+    "note": "Textlich wiederkehrender Fluss-/Apache-Region-Anker; Marker zeigt nur einen regionalen Abschnitt.",
+    "stationSource": "Karl-May-Gesellschaft: Primärtext/Originalausgaben; geografischer Arbeitsanker, keine kapitelgenaue Route"
+  },
+  {
+    "id": "america-31-2",
+    "book": 31,
+    "name": "Rocky Mountains",
+    "lat": 39,
+    "lng": -106,
+    "region": "Rocky Mountains",
+    "note": "Gebirgsregion, keine punktgenaue Station.",
+    "stationSource": "Karl-May-Gesellschaft: Primärtext/Originalausgaben; geografischer Arbeitsanker, keine kapitelgenaue Route"
+  },
+  {
+    "id": "america-32-3",
+    "book": 32,
+    "name": "Rio Pecos",
+    "lat": 32.3,
+    "lng": -104.3,
+    "region": "New Mexico / Texas",
+    "note": "Textlich wiederkehrender Reise- und Apache-Region-Anker; regionaler Marker.",
+    "stationSource": "Karl-May-Gesellschaft: Primärtext/Originalausgaben; geografischer Arbeitsanker, keine kapitelgenaue Route"
+  },
+  {
+    "id": "america-32-4",
+    "book": 32,
+    "name": "Llano Estacado",
+    "lat": 33.5,
+    "lng": -102.5,
+    "region": "Texas / New Mexico",
+    "note": "Im Text genannte Hochebene; Marker zeigt nur das Zentrum der Region.",
+    "stationSource": "Karl-May-Gesellschaft: Primärtext/Originalausgaben; geografischer Arbeitsanker, keine kapitelgenaue Route"
+  },
+  {
+    "id": "america-32-5",
+    "book": 32,
+    "name": "Santa Fe",
+    "lat": 35.687,
+    "lng": -105.937,
+    "region": "New Mexico",
+    "note": "Geografischer Bezugspunkt; Kapitel-/Szenenposition noch abzugleichen.",
+    "stationSource": "Karl-May-Gesellschaft: Primärtext/Originalausgaben; geografischer Arbeitsanker, keine kapitelgenaue Route"
+  },
+  {
+    "id": "america-33-6",
+    "book": 33,
+    "name": "Rio Pecos",
+    "lat": 32.3,
+    "lng": -104.3,
+    "region": "New Mexico / Texas",
+    "note": "Im Text genannter Fluss; regionaler Marker.",
+    "stationSource": "Karl-May-Gesellschaft: Primärtext/Originalausgaben; geografischer Arbeitsanker, keine kapitelgenaue Route"
+  },
+  {
+    "id": "america-33-7",
+    "book": 33,
+    "name": "Sierra Guadalupe",
+    "lat": 32,
+    "lng": -104.8,
+    "region": "Texas / New Mexico",
+    "note": "Im Text genannte Gebirgsregion; Koordinate ist nur ein grober Gebietsanker.",
+    "stationSource": "Karl-May-Gesellschaft: Primärtext/Originalausgaben; geografischer Arbeitsanker, keine kapitelgenaue Route"
+  },
+  {
+    "id": "america-33-8",
+    "book": 33,
+    "name": "Fort Griffin",
+    "lat": 32.9,
+    "lng": -99.2,
+    "region": "Texas",
+    "note": "Im Text genannter Fort-Ort; heutige Ortskoordinate, historische Fort-Lage separat zu prüfen.",
+    "stationSource": "Karl-May-Gesellschaft: Primärtext/Originalausgaben; geografischer Arbeitsanker, keine kapitelgenaue Route"
+  },
+  {
+    "id": "america-34-9",
+    "book": 34,
+    "name": "Llano Estacado",
+    "lat": 33.5,
+    "lng": -102.5,
+    "region": "Texas / New Mexico",
+    "note": "Old-Surehand-Handlungsraum; regionaler Marker.",
+    "stationSource": "Karl-May-Gesellschaft: Primärtext/Originalausgaben; geografischer Arbeitsanker, keine kapitelgenaue Route"
+  },
+  {
+    "id": "america-34-10",
+    "book": 34,
+    "name": "Mistake-Cañon",
+    "lat": 32.5,
+    "lng": -104.6,
+    "region": "New Mexico",
+    "note": "Im Old-Surehand-Text genannter Schauplatz; exakte moderne Lage unsicher.",
+    "stationSource": "Karl-May-Gesellschaft: Primärtext/Originalausgaben; geografischer Arbeitsanker, keine kapitelgenaue Route"
+  },
+  {
+    "id": "america-34-11",
+    "book": 34,
+    "name": "Rio Pecos",
+    "lat": 32.3,
+    "lng": -104.3,
+    "region": "New Mexico / Texas",
+    "note": "Im Text genannter Fluss; regionaler Marker.",
+    "stationSource": "Karl-May-Gesellschaft: Primärtext/Originalausgaben; geografischer Arbeitsanker, keine kapitelgenaue Route"
+  },
+  {
+    "id": "america-35-12",
+    "book": 35,
+    "name": "Llano Estacado",
+    "lat": 33.5,
+    "lng": -102.5,
+    "region": "Texas / New Mexico",
+    "note": "Im Text genannte Hochebene; regionaler Marker.",
+    "stationSource": "Karl-May-Gesellschaft: Primärtext/Originalausgaben; geografischer Arbeitsanker, keine kapitelgenaue Route"
+  },
+  {
+    "id": "america-35-13",
+    "book": 35,
+    "name": "Rio Pecos",
+    "lat": 32.3,
+    "lng": -104.3,
+    "region": "New Mexico / Texas",
+    "note": "Im Text genannter Fluss; regionaler Marker.",
+    "stationSource": "Karl-May-Gesellschaft: Primärtext/Originalausgaben; geografischer Arbeitsanker, keine kapitelgenaue Route"
+  },
+  {
+    "id": "america-36-14",
+    "book": 36,
+    "name": "Llano Estacado",
+    "lat": 33.5,
+    "lng": -102.5,
+    "region": "Texas / New Mexico",
+    "note": "Old-Surehand-Handlungsraum; regionaler Marker.",
+    "stationSource": "Karl-May-Gesellschaft: Primärtext/Originalausgaben; geografischer Arbeitsanker, keine kapitelgenaue Route"
+  },
+  {
+    "id": "america-36-15",
+    "book": 36,
+    "name": "Fort Davis",
+    "lat": 30.6,
+    "lng": -103.9,
+    "region": "Texas",
+    "note": "Im Text genannter Ort; historische Fort-Koordinate separat zu prüfen.",
+    "stationSource": "Karl-May-Gesellschaft: Primärtext/Originalausgaben; geografischer Arbeitsanker, keine kapitelgenaue Route"
+  },
+  {
+    "id": "america-36-16",
+    "book": 36,
+    "name": "Fort Dodge",
+    "lat": 37.75,
+    "lng": -100,
+    "region": "Kansas",
+    "note": "Im Text genannter Ort; historische Fort-Koordinate separat zu prüfen.",
+    "stationSource": "Karl-May-Gesellschaft: Primärtext/Originalausgaben; geografischer Arbeitsanker, keine kapitelgenaue Route"
+  },
+  {
+    "id": "america-37-17",
+    "book": 37,
+    "name": "Silbersee",
+    "lat": 40,
+    "lng": -110,
+    "region": "Rocky Mountains · fiktiver See",
+    "note": "Literarischer Schauplatz ohne sichere reale Identifikation; Koordinate nur als symbolischer Regionalanker.",
+    "stationSource": "Karl-May-Gesellschaft: Primärtext/Originalausgaben; geografischer Arbeitsanker, keine kapitelgenaue Route"
+  },
+  {
+    "id": "america-38-18",
+    "book": 38,
+    "name": "St. Louis",
+    "lat": 38.627,
+    "lng": -90.199,
+    "region": "Missouri",
+    "note": "Amerika-Referenzanker; konkrete Szene und Route noch zu prüfen.",
+    "stationSource": "Karl-May-Gesellschaft: Primärtext/Originalausgaben; geografischer Arbeitsanker, keine kapitelgenaue Route"
+  },
+  {
+    "id": "america-38-19",
+    "book": 38,
+    "name": "Dresden",
+    "lat": 51.0504,
+    "lng": 13.7373,
+    "region": "Deutschland",
+    "note": "Werkübergreifender Schauplatz im Satan-und-Ischariot-Komplex; genaue Band-/Kapitelzuordnung offen.",
+    "stationSource": "Karl-May-Gesellschaft: Primärtext/Originalausgaben; geografischer Arbeitsanker, keine kapitelgenaue Route"
+  },
+  {
+    "id": "america-39-20",
+    "book": 39,
+    "name": "Cairo",
+    "lat": 30.0444,
+    "lng": 31.2357,
+    "region": "Ägypten",
+    "note": "Satan-und-Ischariot-Handlung verbindet Nordamerika, Europa und Nordafrika; Kapitelreihenfolge noch abzugleichen.",
+    "stationSource": "Karl-May-Gesellschaft: Primärtext/Originalausgaben; geografischer Arbeitsanker, keine kapitelgenaue Route"
+  },
+  {
+    "id": "america-39-21",
+    "book": 39,
+    "name": "St. Louis",
+    "lat": 38.627,
+    "lng": -90.199,
+    "region": "Missouri",
+    "note": "Amerika-Referenzanker; konkrete Szene und Route noch zu prüfen.",
+    "stationSource": "Karl-May-Gesellschaft: Primärtext/Originalausgaben; geografischer Arbeitsanker, keine kapitelgenaue Route"
+  },
+  {
+    "id": "america-40-22",
+    "book": 40,
+    "name": "Buenos Aires",
+    "lat": -34.6037,
+    "lng": -58.3816,
+    "region": "Argentinien",
+    "note": "Rio-de-la-Plata-Erzählung; Stadtmarker als regionaler Orientierungspunkt.",
+    "stationSource": "Karl-May-Gesellschaft: Primärtext/Originalausgaben; geografischer Arbeitsanker, keine kapitelgenaue Route"
+  },
+  {
+    "id": "america-40-23",
+    "book": 40,
+    "name": "Rio de la Plata",
+    "lat": -34,
+    "lng": -57.5,
+    "region": "Argentinien / Uruguay",
+    "note": "Flussmündungsgebiet; Marker ist großräumig.",
+    "stationSource": "Karl-May-Gesellschaft: Primärtext/Originalausgaben; geografischer Arbeitsanker, keine kapitelgenaue Route"
+  },
+  {
+    "id": "america-40-24",
+    "book": 40,
+    "name": "Pampas",
+    "lat": -36,
+    "lng": -62,
+    "region": "Argentinien",
+    "note": "Großräumige Landschaftsreferenz, keine punktgenaue Station.",
+    "stationSource": "Karl-May-Gesellschaft: Primärtext/Originalausgaben; geografischer Arbeitsanker, keine kapitelgenaue Route"
+  },
+  {
+    "id": "america-41-25",
+    "book": 41,
+    "name": "Anden",
+    "lat": -20,
+    "lng": -69,
+    "region": "Südamerika",
+    "note": "Gebirgsregion im Titelraum; Marker ist großräumig und keine exakte Route.",
+    "stationSource": "Karl-May-Gesellschaft: Primärtext/Originalausgaben; geografischer Arbeitsanker, keine kapitelgenaue Route"
+  }
+];
+places.push(...americaPlaces);
 // Stationenlisten nach Band; Sekundärregister zur Volltextprüfung, Originalschreibweise erhalten.
 const stationNames={
  1:'Dschebel Aures|Dra el Haua|Wadi Tarfaui|Seddada|Kris|Dgasche|Schott Dscherid|Fetnassa|Beschni|Negua|Mansurah|Kbilli|Tripolis|Kufarah|Kairo|Dschidda|Mekka|Wüste El Nahman|Maskat|Basra|Bagdad|Stromschnellen von Chelab|Wadi Dschehennem|Wadi Murr|Aïn el Khalkhan|El Kasr|Mossul|Baadri|Scheik Adi',
@@ -176,7 +440,18 @@ function drawRoute(){
    2:['2-diyarbakir','2-mardin','2-mosul','2-kurdistan'],
    3:['3-baghdad','3-mosul','3-aleppo','3-istanbul'],
    4:['4-istanbul','4-edirne','4-plovdiv','4-sofia','route-station-4-16'],
-   5:['route-station-5-0','5-shkoder','5-tirana','5-durres','5-montenegro']
+   5:['route-station-5-0','5-shkoder','5-tirana','5-durres','5-montenegro'],
+   31:['america-31-0','america-31-1','america-31-2'],
+   32:['america-32-0','america-32-1','america-32-2'],
+   33:['america-33-0','america-33-1','america-33-2'],
+   34:['america-34-0','america-34-1','america-34-2'],
+   35:['america-35-0','america-35-1'],
+   36:['america-36-0','america-36-1','america-36-2'],
+   37:['america-37-0'],
+   38:['america-38-0','america-38-1'],
+   39:['america-39-0','america-39-1'],
+   40:['america-40-0','america-40-1','america-40-2'],
+   41:['america-41-0']
   };
   const sequence=(routeStopIds[bookId]||[]).map(item=>typeof item==='string'?places.find(p=>p.id===item):item).filter(p=>p&&Number.isFinite(p.lat)&&Number.isFinite(p.lng));
   const total=sequence.length,shown=Math.max(1,Math.ceil(total*progress/100));
