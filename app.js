@@ -84,6 +84,162 @@ const places=[
 // Ergänzte Amerika- und Südamerika-Ortsanker; unsichere Schauplätze sind ausdrücklich markiert.
 const americaPlaces = [
   {
+    "id": "america-37-little-rock",
+    "book": 37,
+    "name": "Little Rock",
+    "lat": 34.7465,
+    "lng": -92.2896,
+    "region": "Arkansas · USA",
+    "travelers": ["Old Firehand", "Thomas Großer (Tom)", "Winnetou", "Nintropan-hauey"],
+    "joins": "Hobble-Frank kommt im frühen Reiseabschnitt hinzu.",
+    "note": "Auftakt im Roman: Der Dampfer Dogfish fährt den Arkansas nordwärts. Mit an Bord: Old Firehand, Thomas Großer (Tom), Winnetou und Nintropan-hauey; Hobble-Frank stößt im frühen Reiseabschnitt dazu.",
+    "sourcePage": "KMG-Text, Kap. 1–2",
+    "stationSource": "https://www.karl-may-gesellschaft.de/kmg/primlit/jugend/silbers/kptl_1.htm"
+  },
+  {
+    "id": "america-37-lewisburg",
+    "book": 37,
+    "name": "Lewisburg",
+    "lat": 35.0868,
+    "lng": -92.4368,
+    "region": "Arkansas · USA",
+    "travelers": ["Old Firehand", "Thomas Großer (Tom)", "Winnetou", "Nintropan-hauey"],
+    "joins": "Hobble-Frank stößt zur Reisegruppe.",
+    "note": "Romanhalt am Arkansas. Die historische Ortslage Lewisburg ist durch den späteren Lake Conway überprägt; der Punkt ist daher nur eine ungefähre Text-Ortung. Dieselbe Dampfergruppe wie ab Little Rock.",
+    "sourcePage": "KMG-Text, Kap. 1",
+    "stationSource": "https://www.karl-may-gesellschaft.de/kmg/primlit/jugend/silbers/kptl_1.htm"
+  },
+  {
+    "id": "america-37-van-buren",
+    "book": 37,
+    "name": "Van Buren",
+    "lat": 35.4368,
+    "lng": -94.3483,
+    "region": "Arkansas River · Arkansas, USA",
+    "travelers": ["Old Firehand", "Thomas Großer (Tom)", "Winnetou", "Nintropan-hauey", "Osage-Abgesandte"],
+    "joins": "Der westwärts führende Handlungsstrang verknüpft die Osagen mit den Reisenden.",
+    "note": "Der Roman nennt Van Buren als Ausgangspunkt der Osage und erwähnt die Weiterreise auf dem Arkansas. Hier beginnt der Westland-Abschnitt der Hauptachsen.",
+    "sourcePage": "KMG-Text, Kap. 4–5",
+    "stationSource": "https://www.karl-may-gesellschaft.de/kmg/primlit/jugend/silbers/kptl_4.htm"
+  },
+  {
+    "id": "america-37-osage-nook",
+    "book": 37,
+    "name": "Osage-nook",
+    "lat": 37.2,
+    "lng": -98.0,
+    "region": "Kansas · ungefähre Romanlage",
+    "travelers": ["Old Firehand", "Humply-Bill", "Gunstick-Uncle", "Lord Castlepool", "Osage-Häuptling", "Hobble-Frank"],
+    "joins": "Lord Castlepool und der Osage-Häuptling treten in diese Achse ein; Hobble-Frank reist mit den Westmännern.",
+    "note": "Der Text verortet den Waldwinkel hinter Harper; Osage-nook selbst ist ein Romanname, keine sicher identifizierte heutige Ortschaft. Hier kreuzen sich die Wege von Humply-Bill, Gunstick-Uncle, Lord Castlepool, Osage-Häuptling und Old Firehands Gruppe. Die Osagen sind Verbündete; der Roman verknüpft ihren Schauplatz mit einem historischen Überfall auf ihre Häuptlinge.",
+    "sourcePage": "KMG-Text, Kap. 4–6",
+    "stationSource": "https://www.karl-may-gesellschaft.de/kmg/primlit/jugend/silbers/kptl_4.htm"
+  },
+  {
+    "id": "america-37-butler-farm",
+    "book": 37,
+    "name": "Butlers Farm",
+    "lat": 37.0,
+    "lng": -98.0,
+    "region": "Kansas · fiktiver Hof, Lage offen",
+    "travelers": ["Old Firehand", "Humply-Bill", "Gunstick-Uncle", "Lord Castlepool", "Osage-Häuptling", "Ellen Butler", "Butler-Familie"],
+    "joins": "Ellen und ihre Familie kommen am Farm-Handlungsstrang hinzu.",
+    "note": "Romanfarm in der Nähe der Osage-nook-Handlung, aber nicht präzise verortet. Old Firehand, Humply-Bill, Gunstick-Uncle und Lord Castlepool verteidigen sie; der Osage-Häuptling warnt vor dem Angriff. Die Butler-Familie und Ellen kommen hinzu.",
+    "sourcePage": "KMG-Text, Kap. 4–8",
+    "stationSource": "https://www.karl-may-gesellschaft.de/kmg/primlit/jugend/silbers/kptl_6.htm"
+  },
+  {
+    "id": "america-37-black-bear",
+    "book": 37,
+    "name": "Black-bear-Fluß",
+    "lat": 36.2,
+    "lng": -96.0,
+    "region": "Arkansas-Zufluss · genauer Verlauf unklar",
+    "travelers": ["Old Firehand", "Thomas Großer (Tom)", "Tante Droll", "Fred", "Rafters"],
+    "joins": "Tante Droll und Fred schließen sich Old Firehand und Tom bei der Verfolgung an.",
+    "note": "Im Text: ein Zufluss des Arkansas unterhalb des Romanorts Tuloi; dort arbeiten die Rafters um Thomas Großer. Kein sicher identifizierter moderner Fluss. Old Firehand, Tom, Tante Droll und Fred nehmen die Verfolgung der Tramps auf.",
+    "sourcePage": "KMG-Text, Kap. 2, 6",
+    "stationSource": "https://www.karl-may-gesellschaft.de/kmg/primlit/jugend/silbers/kptl_2.htm"
+  },
+  {
+    "id": "america-37-sheridan",
+    "book": 37,
+    "name": "Sheridan / Eagle-tail",
+    "lat": 39.05,
+    "lng": -101.35,
+    "region": "West-Kansas · Bahnlinie und Fluss-Canyon, Romanlage",
+    "travelers": ["Old Firehand", "Winnetou", "Rafters", "Hobble-Frank", "Gunstick-Uncle", "Humply-Bill"],
+    "joins": "Winnetou und Verbündete wirken bei der Zug-Aktion mit; danach setzt die Gruppe die Suche fort.",
+    "note": "Sheridan und Eagle-tail sind Romanorte an einer Bahnlinie; der genaue Canyon ist nicht sicher identifiziert. Old Firehand, Winnetou, Rafters und weitere Verbündete vereiteln den Überfall auf den Zug. Die Spur der Tramps weist danach über Colorado zum Silbersee.",
+    "sourcePage": "KMG-Text, Kap. 9–10",
+    "stationSource": "https://www.karl-may-gesellschaft.de/kmg/primlit/jugend/silbers/kptl_10.htm"
+  },
+  {
+    "id": "america-37-fort-wallace",
+    "book": 37,
+    "name": "Fort Wallace",
+    "lat": 38.91,
+    "lng": -101.77,
+    "region": "Kansas · USA",
+    "travelers": ["Old Firehand", "Winnetou", "Rafters", "Old Shatterhand"],
+    "joins": "Die Gruppe wird kurz für die Aussage aufgehalten und reitet danach weiter.",
+    "note": "Realer Fort- und Militärposten in West-Kansas. Nach der Zug-Aktion wird Old Firehands Gruppe hier kurz aufgehalten; anschließend reitet sie direkt Richtung Silbersee.",
+    "sourcePage": "KMG-Text, Kap. 10",
+    "stationSource": "https://www.karl-may-gesellschaft.de/kmg/primlit/jugend/silbers/kptl_10.htm"
+  },
+  {
+    "id": "america-37-la-veta",
+    "book": 37,
+    "name": "La Veta-Pass",
+    "lat": 37.51,
+    "lng": -105.18,
+    "region": "Colorado · Rocky Mountains",
+    "travelers": ["Cornel", "Knox", "Hilton", "Tramps"],
+    "joins": "Der Cornel teilt die Tramps; diese Route führt über La Veta.",
+    "note": "Einer der beiden vom Cornel gewählten Übergänge über die Rockies. Er teilt seine Bande: eine Hälfte zieht über La Veta, die andere über Morrison, Georgetown und Breckenridge. Dies ist die Route der Tramps, nicht die Anreise der Helden.",
+    "sourcePage": "KMG-Text, Kap. 11",
+    "stationSource": "https://www.karl-may-gesellschaft.de/kmg/primlit/jugend/silbers/kptl_11.htm"
+  },
+  {
+    "id": "america-37-georgetown",
+    "book": 37,
+    "name": "Morrison · Georgetown · Breckenridge",
+    "lat": 39.57,
+    "lng": -105.7,
+    "region": "Colorado · Rocky Mountains",
+    "travelers": ["Knox", "Hilton", "zweite Tramp-Abteilung"],
+    "joins": "Diese Abteilung folgt über Morrison, Georgetown und Breckenridge.",
+    "note": "Zweite Tramp-Route über die Berge. Knox und Hilton führen diese Abteilung; bei Breckenridge verlieren sie ihre Pferde. Die Helden folgen einer eigenen, nicht kapitelgenau rekonstruierbaren Achse.",
+    "sourcePage": "KMG-Text, Kap. 11",
+    "stationSource": "https://www.karl-may-gesellschaft.de/kmg/primlit/jugend/silbers/kptl_11.htm"
+  },
+  {
+    "id": "america-37-utah-navajo",
+    "book": 37,
+    "name": "Utah-Gebiet · Navajo-Station",
+    "lat": 37.0,
+    "lng": -109.0,
+    "region": "Four Corners · USA, regionaler Anker",
+    "travelers": ["Old Shatterhand", "Winnetou", "Old Firehand", "Navajo", "Utah"],
+    "joins": "Die zuvor getrennten Fährten laufen in der Silbersee-Handlung zusammen; indigene Gruppen sind Romanfiguren, keine Kartenrouten.",
+    "note": "Der Text führt die Reise in Utah-Gebiet und schildert Begegnungen mit Utahs und Navajo. Großräumige Orientierung, keine präzise Siedlung oder Stammesgrenze. Old Shatterhand und Winnetou treten als zentrale Vermittler und Beschützer auf; weitere Figuren kommen in den Kapiteln hinzu.",
+    "sourcePage": "KMG-Text, Kap. 12–15",
+    "stationSource": "https://www.karl-may-gesellschaft.de/kmg/primlit/jugend/silbers/kptl_12.htm"
+  },
+  {
+    "id": "america-37-17",
+    "book": 37,
+    "name": "Silbersee",
+    "lat": 37.5,
+    "lng": -110.5,
+    "region": "Rocky Mountains / Colorado-Plateau · fiktiver See",
+    "travelers": ["Old Shatterhand", "Winnetou", "Old Firehand", "Hobble-Frank", "Tante Droll", "Humply-Bill", "Gunstick-Uncle", "Lord Castlepool", "Ellen Butler", "Verbündete"],
+    "joins": "Die Hauptfiguren erreichen das Ziel über verschiedene Handlungsachsen.",
+    "note": "Ziel der getrennten Reiseachsen. Der See ist ein literarischer Schauplatz ohne sichere reale Identifikation; Koordinate nur als symbolischer Regionalanker. Am Ziel treffen Old Shatterhand, Winnetou, Old Firehand, Hobble-Frank, Tante Droll, Humply-Bill, Gunstick-Uncle, Lord Castlepool und ihre wechselnden Verbündeten aufeinander.",
+    "sourcePage": "KMG-Text, Kap. 16",
+    "stationSource": "https://www.karl-may-gesellschaft.de/kmg/primlit/jugend/silbers/kptl_16.htm"
+  },
+  {
     "id": "america-31-0",
     "book": 31,
     "name": "St. Louis",
@@ -254,16 +410,6 @@ const americaPlaces = [
     "stationSource": "Karl-May-Gesellschaft: Primärtext/Originalausgaben; geografischer Arbeitsanker, keine kapitelgenaue Route"
   },
   {
-    "id": "america-37-17",
-    "book": 37,
-    "name": "Silbersee",
-    "lat": 40,
-    "lng": -110,
-    "region": "Rocky Mountains · fiktiver See",
-    "note": "Literarischer Schauplatz ohne sichere reale Identifikation; Koordinate nur als symbolischer Regionalanker.",
-    "stationSource": "Karl-May-Gesellschaft: Primärtext/Originalausgaben; geografischer Arbeitsanker, keine kapitelgenaue Route"
-  },
-  {
     "id": "america-38-18",
     "book": 38,
     "name": "St. Louis",
@@ -390,7 +536,7 @@ function initMap(){
   if(!Number.isFinite(p.lat)||!Number.isFinite(p.lng))return;
   const icon=L.divIcon({className:'km-marker-wrap',html:'<div class="km-marker uncertain"><span>'+p.book+'</span></div>',iconSize:[28,28],iconAnchor:[14,27],popupAnchor:[0,-25]});
   const marker=L.marker([p.lat,p.lng],{icon,title:p.name,alt:p.name});
-  marker.bindPopup('<div class="popup-title">'+p.name+(p.modernName?' · '+p.modernName:'')+'</div><span class="popup-tag">BAND '+String(p.book).padStart(2,'0')+' · TEXTORT</span><div class="popup-copy">'+p.note+(p.sourcePage?'<br>Textstelle: '+p.sourcePage:p.stationSource?'<br>Quelle: '+p.stationSource:'')+'</div>');
+  marker.bindPopup('<div class="popup-title">'+p.name+(p.modernName?' · '+p.modernName:'')+'</div><span class="popup-tag">WERK '+String(p.book).padStart(2,'0')+' · TEXTORT</span><div class="popup-copy">'+p.note+(p.travelers?'<br><b>Unterwegs:</b> '+p.travelers.join(', '):'')+(p.joins?'<br><b>Wer dazukommt:</b> '+p.joins:'')+(p.sourcePage?'<br>Textstelle: '+p.sourcePage:p.stationSource?'<br>Quelle: '+p.stationSource:'')+'</div>');
   marker.on('click',()=>selectPlace(p.id,false));marker.bindTooltip(p.name,{permanent:labelsVisible,direction:'right',offset:[8,-10],className:'km-tooltip'});
   markers[p.id]=marker;
  });
@@ -416,7 +562,8 @@ function updateHealth(){
 function drawRoute(){
  routeLayers.forEach(layer=>{if(map)map.removeLayer(layer);});routeLayers=[];
  if(!map)return;
- const ids=books.filter(b=>selectedWorks.has(b.id)).map(b=>b.id);
+ const ids=[...selectedWorks];
+ const routeConfig=window.KM_ROUTES;
  ids.forEach(bookId=>{
   if(bookId===6){
    // Band 6: connect every mapped place that has a primary-text page reference,
@@ -433,9 +580,18 @@ function drawRoute(){
    if(coords.length>1)routeLayers.push(L.polyline(coords,{color:'#3f5c4d',weight:4,dashArray:'7 7',opacity:.9,interactive:false}).addTo(map));
    return; // skip remaining volume logic for this book inside forEach
   }
+  if(bookId===37){
+   const axes=routeConfig.axes['37']||[];
+   axes.forEach((axis,index)=>{
+    const sequence=axis.stops.map(id=>places.find(p=>p.id===id)).filter(p=>p&&Number.isFinite(p.lat)&&Number.isFinite(p.lng));
+    const shown=Math.max(1,Math.ceil(sequence.length*progress/100));
+    const coords=sequence.slice(0,shown).map(p=>[p.lat,p.lng]);
+    if(coords.length>1)routeLayers.push(L.polyline(coords,{color:axis.color||'#b88945',weight:index===0?4:3,dashArray:index===0?'':'7 7',opacity:.88,interactive:false}).addTo(map));
+   });
+   return;
+  }
   // Use the georeferenced book-specific anchor stops as a visible provisional route.
   // The anchors are explicitly marked as approximate until checked chapter by chapter.
-  const routeConfig=window.KM_ROUTES;
   const routeStopIds=routeConfig.byBook;
   const routeEntry=routeStopIds[bookId]||[];
   const sequence=(routeEntry==='stationRecords'?stationRecords.filter(p=>p.book===1&&Number.isFinite(p.lat)&&Number.isFinite(p.lng)).sort((a,b)=>a.routeOrder-b.routeOrder):routeEntry).map(item=>typeof item==='string'?places.find(p=>p.id===item):item).filter(p=>p&&Number.isFinite(p.lat)&&Number.isFinite(p.lng));
@@ -472,7 +628,7 @@ function renderList(){
  const query=document.getElementById('placeSearch').value.trim().toLocaleLowerCase('de');
  const sourced=filter==='review'?list.filter(p=>p.sourcePage||p.stationSource):list;
  const filtered=query?sourced.filter(p=>[p.name,p.modernName,p.region,p.note,...(p.aliases||[])].filter(Boolean).join(' ').toLocaleLowerCase('de').includes(query)):sourced;
- container.innerHTML=filtered.map((p,i)=>'<div class="place '+(p.id===activeId?'active':'')+'" data-id="'+p.id+'"><div class="place-index">'+String(i+1).padStart(2,'0')+'</div><div><div class="place-name">'+p.name+(p.modernName?' · '+p.modernName:'')+'</div><div class="place-meta">Band '+p.book+' · '+p.region+'<br>'+p.note+(p.aliases&&p.aliases.length?'<br>Alias: '+p.aliases.join(', '):'')+(p.sourcePage?'<br>Textstelle: '+p.sourcePage:'')+'</div></div><div class="place-state">'+(p.sourcePage?'TEXT':p.stationSource?'REGISTER':'OFFEN')+'</div></div>').join('');
+ container.innerHTML=filtered.map((p,i)=>'<div class="place '+(p.id===activeId?'active':'')+'" data-id="'+p.id+'"><div class="place-index">'+String(i+1).padStart(2,'0')+'</div><div><div class="place-name">'+p.name+(p.modernName?' · '+p.modernName:'')+'</div><div class="place-meta">Werk '+p.book+' · '+p.region+'<br>'+p.note+(p.travelers?'<br><b>Unterwegs:</b> '+p.travelers.join(', '):'')+(p.joins?'<br><b>Dazukommen:</b> '+p.joins:'')+(p.aliases&&p.aliases.length?'<br>Alias: '+p.aliases.join(', '):'')+(p.sourcePage?'<br>Textstelle: '+p.sourcePage:'')+'</div></div><div class="place-state">'+(p.sourcePage?'TEXT':p.stationSource?'REGISTER':'OFFEN')+'</div></div>').join('');
  container.querySelectorAll('.place').forEach(el=>el.addEventListener('click',()=>selectPlace(el.dataset.id,true)));
  document.getElementById('stopCount').textContent=filtered.length+' ORTSNAMEN';
 }
@@ -501,6 +657,13 @@ function renderWorkControls(){
  document.getElementById('map').setAttribute('aria-label','Karte der ausgewählten Karl-May-Werke');
  document.getElementById('bookContinuity').textContent='Kara Ben Nemsi, Old Shatterhand und weitere Namen werden hier als Namen derselben Karl-May-Heldenfigur behandelt. Werkfilter steuern gemeinsam die sichtbaren Stationen.';
  document.getElementById('journeySummary').textContent='Orientzyklus · Mahdi-Romane · Silberner Löwe · Spätwerk · Erzählungen';
+ if(selectedWorks.size===1&&selectedWorks.has(37)){
+  document.getElementById('bookContinuity').textContent='Vier Reiseachsen: Arkansas-Dampfer, Westland-Gruppe, dazu die zwei getrennten Tramp-Routen über La Veta und Morrison–Georgetown–Breckenridge. Die Figurenliste an jedem Ort zeigt, wer dazukommt oder die Gruppe verlässt.';
+  document.getElementById('journeySummary').textContent='Arkansas → Osage-nook → Kansas → Rocky Mountains → Silbersee';
+  document.querySelector('.map-note span:last-child').textContent='Der Roman spielt zunächst auf dem Arkansas und führt dann nach Kansas und in die Rocky Mountains. Blau: Dampferfahrt; Ocker: Helden-/Westlandgruppe; Rot und Violett: die getrennten Tramp-Routen. Osage-nook, Black-bear-Fluß, Eagle-tail und Silbersee sind nicht sicher georeferenzierte Romanorte; ihre Punkte zeigen nur die erzählerische Region. Quellen und Figurenwechsel stehen im Ortsregister.';
+ }else{
+  document.querySelector('.map-note span:last-child').textContent='Orte und Routen aus verschiedenen Karl-May-Werken. Gestrichelte Linien sind Arbeitsrekonstruktionen; unklare Romanorte sind als ungefähre Regionalanker markiert. Wähle ein Werk aus, um dessen Stationen und Reisegruppe zu sehen.';
+ }
 }
 function changeWorks(){
  activeId=null;
