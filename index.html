@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Karl May — Reiseatlas</title>
 <meta name="description" content="Ein interaktiver Atlas zu den Reisewegen in Karl Mays Werken.">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><link rel="stylesheet" href="style.css?v=atlas-browse-v8-1"></head>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><link rel="stylesheet" href="style.css?v=atlas-book-browser-v9-1"></head>
 <body>
 <div class="shell">
 <aside class="sidebar">
@@ -13,6 +13,7 @@
 <div class="book-switch">
 <label>Werke auswählen · eine gemeinsame Heldenfigur</label>
 <div class="work-actions"><button type="button" id="selectAllWorks">Alle Werke</button><button type="button" id="clearWorks">Keine</button></div>
+<label class="work-search-label" for="workSearch">Bücher suchen</label><input id="workSearch" class="work-search" type="search" placeholder="Titel oder Werkgruppe…">
 <div id="workChecks" class="work-checks" aria-label="Karl-May-Werke auswählen"></div>
 <div id="selectedWorkSummary" class="selected-work-summary" aria-live="polite"></div>
 <div id="bookContinuity" class="book-continuity">Kara Ben Nemsi, Old Shatterhand und weitere Namen werden als Namen derselben Karl-May-Heldenfigur behandelt.</div>
@@ -38,7 +39,7 @@
   loadScript(urls[index],function(err){
    if(err||!window.L){loadLeaflet(urls,index+1);return;}
    report('Leaflet geladen – starte Atlas…',false);
-   Promise.all([fetch('works.json?v=atlas-catalog-20261201-1').then(function(response){if(!response.ok)throw new Error('works.json HTTP '+response.status);return response.json();}),fetch('routes.json?v=atlas-routes-silbersee-20261213-1').then(function(response){if(!response.ok)throw new Error('routes.json HTTP '+response.status);return response.json();})]).then(function(data){window.KM_WORKS=data[0];window.KM_ROUTES=data[1];loadScript('app.js?v=silbersee-axes-20261213-1',function(appErr){
+   Promise.all([fetch('works.json?v=atlas-catalog-20261201-1').then(function(response){if(!response.ok)throw new Error('works.json HTTP '+response.status);return response.json();}),fetch('routes.json?v=atlas-routes-silbersee-20261213-1').then(function(response){if(!response.ok)throw new Error('routes.json HTTP '+response.status);return response.json();})]).then(function(data){window.KM_WORKS=data[0];window.KM_ROUTES=data[1];loadScript('app.js?v=book-selection-numbering-20261213-1',function(appErr){
     if(appErr)report('Atlas-Script konnte nicht geladen werden: '+appErr.message);
     else setTimeout(function(){if(status&&status.textContent.indexOf('Atlas…')!==-1)report('Atlas-Initialisierung blieb hängen.');},4000);
    });}).catch(function(dataErr){report('Werkverzeichnis konnte nicht geladen werden: '+dataErr.message);});
