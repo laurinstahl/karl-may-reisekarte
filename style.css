@@ -212,3 +212,20 @@ html,body{min-height:100%;}
 .work-group-items{padding:3px 4px 8px}
 .places-book-heading{position:sticky;top:0;z-index:2;background:#eeeae0;border-block:1px solid var(--line);padding:8px 7px;margin-top:8px;font:600 11px 'DM Mono',monospace;letter-spacing:.04em;color:var(--green)}
 @media(max-width:760px){.work-checks{max-height:240px}.work-option{font-size:12px;padding:5px 1px}}
+
+/* Keep the whole desktop sidebar reachable while preserving a compact,
+   independently scrollable gazetteer. */
+@media (min-width: 761px) {
+  .sidebar {
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior-y: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #c5bda9 transparent;
+  }
+  .sidebar .places {
+    flex: 0 1 auto !important;
+    min-height: 120px !important;
+    max-height: 32dvh !important;
+  }
+}
