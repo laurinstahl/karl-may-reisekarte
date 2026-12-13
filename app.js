@@ -522,7 +522,16 @@ const stationRecords=Object.entries(stationNames).flatMap(([book,names])=>names.
 stationRecords.forEach(p=>{
  if(!places.some(x=>x.book===p.book&&x.name.toLocaleLowerCase('de')===p.name.toLocaleLowerCase('de')))places.push(p);
 });
-let selectedWorks=new Set(works.map(w=>w.id)),activeId=null,labelsVisible=true,progress=100;
+const stopNumberById=new Map(),stopCountsByBook=new Map();
+places.forEach(p=>{const n=(stopCountsByBook.get(p.book)||0)+1;stopCountsByBook.set(p.book,n);stopNumberById.set(p.id,n);});
+function loadSelectedWorks(){
+ try{
+  const saved=JSON.parse(localStorage.getItem('km-selected-works'));
+  if(Array.isArray(saved))return new Set(saved.map(Number).filter(id=>works.some(w=>w.id===id)));
+ }catch(_error){}
+ return new Set([37]);
+}
+let selectedWorks=loadSelectedWorks(),activeId=null,labelsVisible=true,progress=100;
 const mapNode=document.getElementById('map'),mapHealth=document.getElementById('mapHealth');
 let map=null,markers={},routeLayers=[],loadedTiles=0,failedTiles=0;
 function health(message,error=false){if(!mapHealth)return;mapHealth.textContent=message;mapHealth.classList.toggle('is-error',error);}
@@ -534,7 +543,7 @@ function initMap(){
  .on('tileload',()=>{loadedTiles++;updateHealth();}).on('tileerror',()=>{failedTiles++;updateHealth();}).addTo(map);
  places.forEach((p,i)=>{
   if(!Number.isFinite(p.lat)||!Number.isFinite(p.lng))return;
-  const icon=L.divIcon({className:'km-marker-wrap',html:'<div class="km-marker uncertain"><span>'+p.book+'</span></div>',iconSize:[28,28],iconAnchor:[14,27],popupAnchor:[0,-25]});
+  const icon=L.divIcon({className:'km-marker-wrap',html:'<div class="km-marker uncertain"><span>'+String(stopNumberById.get(p.id)||0).padStart(2,'0')+'</span></div>',iconSize:[28,28],iconAnchor:[14,27],popupAnchor:[0,-25]});
   const marker=L.marker([p.lat,p.lng],{icon,title:p.name,alt:p.name});
   marker.bindPopup('<div class="popup-title">'+p.name+(p.modernName?' · '+p.modernName:'')+'</div><span class="popup-tag">WERK '+String(p.book).padStart(2,'0')+' · TEXTORT</span><div class="popup-copy">'+p.note+(p.travelers?'<br><b>Unterwegs:</b> '+p.travelers.join(', '):'')+(p.joins?'<br><b>Wer dazukommt:</b> '+p.joins:'')+(p.sourcePage?'<br>Textstelle: '+p.sourcePage:p.stationSource?'<br>Quelle: '+p.stationSource:'')+'</div>');
   marker.on('click',()=>selectPlace(p.id,false));marker.bindTooltip(p.name,{permanent:labelsVisible,direction:'right',offset:[8,-10],className:'km-tooltip'});
@@ -628,7 +637,13 @@ function renderList(){
  const query=document.getElementById('placeSearch').value.trim().toLocaleLowerCase('de');
  const sourced=filter==='review'?list.filter(p=>p.sourcePage||p.stationSource):list;
  const filtered=query?sourced.filter(p=>[p.name,p.modernName,p.region,p.note,...(p.aliases||[])].filter(Boolean).join(' ').toLocaleLowerCase('de').includes(query)):sourced;
- container.innerHTML=filtered.map((p,i)=>'<div class="place '+(p.id===activeId?'active':'')+'" data-id="'+p.id+'"><div class="place-index">'+String(i+1).padStart(2,'0')+'</div><div><div class="place-name">'+p.name+(p.modernName?' · '+p.modernName:'')+'</div><div class="place-meta">Werk '+p.book+' · '+p.region+'<br>'+p.note+(p.travelers?'<br><b>Unterwegs:</b> '+p.travelers.join(', '):'')+(p.joins?'<br><b>Dazukommen:</b> '+p.joins:'')+(p.aliases&&p.aliases.length?'<br>Alias: '+p.aliases.join(', '):'')+(p.sourcePage?'<br>Textstelle: '+p.sourcePage:'')+'</div></div><div class="place-state">'+(p.sourcePage?'TEXT':p.stationSource?'REGISTER':'OFFEN')+'</div></div>').join('');
+ let previousBook=null;const bookCounters=new Map();
+ container.innerHTML=filtered.map(p=>{
+  const number=(bookCounters.get(p.book)||0)+1;bookCounters.set(p.book,number);
+  const heading=previousBook!==p.book?'<div class="places-book-heading">'+(works.find(w=>w.id===p.book)?.title||('Werk '+p.book))+'</div>':'';
+  previousBook=p.book;
+  return heading+'<div class="place '+(p.id===activeId?'active':'')+'" data-id="'+p.id+'"><div class="place-index">'+String(number).padStart(2,'0')+'</div><div><div class="place-name">'+p.name+(p.modernName?' · '+p.modernName:'')+'</div><div class="place-meta">Werk '+p.book+' · '+p.region+'<br>'+p.note+(p.travelers?'<br><b>Unterwegs:</b> '+p.travelers.join(', '):'')+(p.joins?'<br><b>Dazukommen:</b> '+p.joins:'')+(p.aliases&&p.aliases.length?'<br>Alias: '+p.aliases.join(', '):'')+(p.sourcePage?'<br>Textstelle: '+p.sourcePage:'')+'</div></div><div class="place-state">'+(p.sourcePage?'TEXT':p.stationSource?'REGISTER':'OFFEN')+'</div></div>';
+ }).join('');
  container.querySelectorAll('.place').forEach(el=>el.addEventListener('click',()=>selectPlace(el.dataset.id,true)));
  document.getElementById('stopCount').textContent=filtered.length+' ORTSNAMEN';
 }
@@ -641,14 +656,17 @@ function selectPlace(id,pan=true){
 function renderWorkControls(){
  const host=document.getElementById('workChecks');
  if(!host)return;
+ const query=document.getElementById('workSearch').value.trim().toLocaleLowerCase('de');
  const groups=[...new Set(works.map(w=>w.group))];
  host.innerHTML=groups.map(group=>{
   const items=works.filter(w=>w.group===group);
-  return '<div class="work-group"><div class="work-group-title">'+group+'</div>'+items.map(w=>'<label class="work-option"><input type="checkbox" data-work-id="'+w.id+'" '+(selectedWorks.has(w.id)?'checked':'')+'><span>'+w.title+'</span></label>').join('')+'</div>';
+  const matches=items.filter(w=>(w.title+' '+w.group).toLocaleLowerCase('de').includes(query));
+  if(!matches.length)return '';
+  return '<details class="work-group" '+(matches.some(w=>selectedWorks.has(w.id))||query?'open':'')+'><summary class="work-group-title">'+group+' <span>'+matches.length+'</span></summary><div class="work-group-items">'+matches.map(w=>'<label class="work-option"><input type="checkbox" data-work-id="'+w.id+'" '+(selectedWorks.has(w.id)?'checked':'')+'><span>'+w.title+'</span></label>').join('')+'</div></details>';
  }).join('');
  const all=selectedWorks.size===works.length;
  document.getElementById('selectAllWorks').textContent=all?'Alle ausgewählt':'Alle Werke';
- document.getElementById('selectedWorkSummary').textContent=selectedWorks.size+' von '+works.length+' Werken ausgewählt · '+visiblePlaces().length+' Ortsanker derzeit erfasst. Für die übrigen Werke sind Stationen noch nicht eingetragen.';
+ document.getElementById('selectedWorkSummary').textContent=selectedWorks.size+' von '+works.length+' Werken ausgewählt · '+visiblePlaces().length+' Ortsanker derzeit erfasst.';
  const label=all?'Alle Werke der Karl-May-Hauptfigur':selectedWorks.size+' ausgewählte Werke';
  document.getElementById('bookNumber').textContent=all?'ALL':String(selectedWorks.size).padStart(2,'0');
  document.getElementById('bookTitle').textContent=label;
@@ -667,6 +685,7 @@ function renderWorkControls(){
 }
 function changeWorks(){
  activeId=null;
+ localStorage.setItem('km-selected-works',JSON.stringify([...selectedWorks]));
  renderWorkControls();
  renderList();
  renderMapLayers();
@@ -679,6 +698,7 @@ document.getElementById('clearWorks').addEventListener('click',()=>{selectedWork
 document.getElementById('progress').addEventListener('input',e=>{progress=Number(e.target.value);document.getElementById('progressLabel').textContent=progress+'%';drawRoute();});
 document.getElementById('chapter').addEventListener('change',()=>renderList());
 document.getElementById('placeSearch').addEventListener('input',()=>renderList());
+document.getElementById('workSearch').addEventListener('input',()=>renderWorkControls());
 document.getElementById('fit').addEventListener('click',()=>{activeId=null;renderList();fitPlaces();});
 document.getElementById('toggleLabels').addEventListener('click',e=>{
  labelsVisible=!labelsVisible;e.currentTarget.setAttribute('aria-pressed',String(labelsVisible));e.currentTarget.textContent=labelsVisible?'Ortsnamen':'Namen aus';
