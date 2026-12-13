@@ -204,4 +204,11 @@ html,body{min-height:100%;}
 .work-option{display:flex;align-items:flex-start;gap:7px;padding:4px 1px;font-size:11px;line-height:1.35;cursor:pointer}
 .work-option input{margin:2px 0 0;accent-color:var(--green);flex-shrink:0}
 .selected-work-summary{font:500 10px/1.45 'DM Mono',monospace;color:#566b5d;margin:0 0 8px}
+.work-search-label{display:block;font-size:11px;color:#666b63;margin:0 0 6px}
+.work-search{width:100%;border:1px solid var(--line);border-radius:2px;background:#fffdf8;padding:9px 10px;color:var(--ink);font:12px 'DM Sans',sans-serif;margin-bottom:8px}
+.work-group{border-bottom:1px solid #e9e6de}
+.work-group-title{display:flex;align-items:center;justify-content:space-between;cursor:pointer;list-style-position:inside}
+.work-group-title span{font:10px 'DM Mono',monospace;color:var(--muted)}
+.work-group-items{padding:3px 4px 8px}
+.places-book-heading{position:sticky;top:0;z-index:2;background:#eeeae0;border-block:1px solid var(--line);padding:8px 7px;margin-top:8px;font:600 11px 'DM Mono',monospace;letter-spacing:.04em;color:var(--green)}
 @media(max-width:760px){.work-checks{max-height:240px}.work-option{font-size:12px;padding:5px 1px}}
