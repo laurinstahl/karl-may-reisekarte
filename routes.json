@@ -59,7 +59,16 @@
       "america-36-2"
     ],
     "37": [
-      "america-37-0"
+      "america-37-little-rock",
+      "america-37-lewisburg",
+      "america-37-van-buren",
+      "america-37-osage-nook",
+      "america-37-butler-farm",
+      "america-37-black-bear",
+      "america-37-sheridan",
+      "america-37-fort-wallace",
+      "america-37-utah-navajo",
+      "america-37-17"
     ],
     "38": [
       "america-38-0",
@@ -76,6 +85,30 @@
     ],
     "41": [
       "america-41-0"
+    ]
+  },
+  "axes": {
+    "37": [
+      {
+        "name": "Dampfer auf dem Arkansas",
+        "color": "#4d8191",
+        "stops": ["america-37-little-rock", "america-37-lewisburg", "america-37-van-buren"]
+      },
+      {
+        "name": "Westland-Gruppe und Heldenreise",
+        "color": "#b88945",
+        "stops": ["america-37-van-buren", "america-37-osage-nook", "america-37-butler-farm", "america-37-black-bear", "america-37-sheridan", "america-37-fort-wallace", "america-37-utah-navajo", "america-37-17"]
+      },
+      {
+        "name": "Cornels Tramps · La Veta",
+        "color": "#a45b48",
+        "stops": ["america-37-sheridan", "america-37-la-veta", "america-37-17"]
+      },
+      {
+        "name": "Cornels Tramps · Morrison–Georgetown–Breckenridge",
+        "color": "#7b6a9a",
+        "stops": ["america-37-sheridan", "america-37-georgetown", "america-37-17"]
+      }
     ]
   },
   "continuity": {
